@@ -1,0 +1,152 @@
+# OGPlay compatibility list — the only hand-edited data file.
+# Run `python3 tools/build.py` after editing; enums are defined in tools/build.py.
+#
+# [[entry]] fields:
+#   package     Android package name (also the icon file name)       required
+#   name        Display name                                         required
+#   kind        game | app                                           required
+#   company     Developer / publisher                                required
+#   category    Game genre or app category (see CATEGORIES)          required
+#   version     Tested app version                                   required
+#   tested      { ogplay = "<OGPlay version>", platforms = [...] }   required
+#   store       google-play | amazon | samsung                       optional
+#   resolution  "<width>x<height>" set for this title                optional
+#   notes       { en = "...", zh = "..." }                           optional
+
+updated = "2026-11-17"
+
+[[entry]]
+package = "org.ogplay.sweetshop"
+name = "OGPlay Sweet Shop"
+kind = "game"
+company = "OGPlay"
+category = "casual"
+version = "1.0"
+tested = { ogplay = "0.1.0", platforms = ["macos"] }
+notes = { en = "OGPlay's own demo game", zh = "OGPlay 自带演示游戏" }
+
+[[entry]]
+package = "com.rovio.angrybirds"
+name = "Angry Birds"
+kind = "game"
+company = "Rovio"
+category = "puzzle"
+version = "2.3.0"
+tested = { ogplay = "0.1.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.gameloft.android.GAND.GloftAPHP"
+name = "Asphalt 6"
+kind = "game"
+company = "Gameloft"
+category = "racing"
+version = "1.3.2"
+tested = { ogplay = "0.1.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.gameloft.android.GAND.GloftAsphalt5.asphalt5"
+name = "Asphalt 5"
+kind = "game"
+company = "Gameloft"
+category = "racing"
+version = "1.1.3"
+resolution = "800x480"
+tested = { ogplay = "0.1.0", platforms = ["macos"] }
+notes = { en = "Samsung build", zh = "三星版" }
+
+[[entry]]
+package = "com.madfingergames.deadtrigger"
+name = "Dead Trigger"
+kind = "game"
+company = "MADFINGER Games"
+category = "shooter"
+version = "1.1.0"
+tested = { ogplay = "0.1.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.gameloft.android.GAND.GloftDUNQ.DungeonHunter"
+name = "Dungeon Hunter"
+kind = "game"
+company = "Gameloft"
+category = "rpg"
+version = "3.5.5"
+resolution = "1024x600"
+tested = { ogplay = "0.1.0", platforms = ["macos"] }
+notes = { en = "Samsung P1000 tablet build", zh = "三星 P1000 平板版" }
+
+[[entry]]
+package = "com.bitmonster.lili"
+name = "Lili"
+kind = "game"
+company = "BitMonster"
+category = "adventure"
+version = "1.06"
+store = "amazon"
+tested = { ogplay = "0.1.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.ustwo.monumentvalley"
+name = "Monument Valley"
+kind = "game"
+company = "ustwo"
+category = "puzzle"
+version = "2.5.18"
+tested = { ogplay = "0.1.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.popcap.pvz_row"
+name = "Plants vs. Zombies"
+kind = "game"
+company = "PopCap Games / EA"
+category = "strategy"
+version = "8.1.0"
+store = "amazon"
+tested = { ogplay = "0.1.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.amazon.games.Tales"
+name = "Tales"
+kind = "game"
+company = "Amazon Games"
+category = "adventure"
+version = "1.0.0"
+store = "amazon"
+resolution = "2560x1600"
+tested = { ogplay = "0.1.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.g5e.islandcastaway.full"
+name = "The Island: Castaway"
+kind = "game"
+company = "G5 Entertainment"
+category = "simulation"
+version = "1.3"
+tested = { ogplay = "0.1.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.gameloft.android.GAND.GloftWBSS"
+name = "Wild Blood"
+kind = "game"
+company = "Gameloft"
+category = "action"
+version = "1.0.4"
+store = "samsung"
+tested = { ogplay = "0.1.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.rockstar.gta3"
+name = "GTA III"
+kind = "game"
+company = "Rockstar Games"
+category = "action"
+version = "1.6"
+tested = { ogplay = "0.1.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.rockstargames.gtasa"
+name = "Grand Theft Auto: San Andreas"
+kind = "game"
+company = "Rockstar Games"
+category = "action"
+version = "1.08"
+tested = { ogplay = "0.1.0", platforms = ["macos"] }

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{t:title}}</title>
+<meta name="description" content="{{t:lead}}">
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#fff;--fg:#1d1f23;--muted:#666c75;--line:#e4e6e9;--soft:#f3f4f6;--accent:#2563a8;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#15171a;--fg:#e8eaed;--muted:#9aa0a8;--line:#2b2f35;--soft:#202328;--accent:#7cb4ef;--on:#0d1117}}
+*{box-sizing:border-box}
+html{color-scheme:light dark}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 16px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:24px;line-height:1.25;margin:0}
+.lead{color:var(--muted);margin:8px 0 20px;max-width:760px}
+a{color:var(--accent)}
+button{font:inherit;font-size:14px;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:3px 10px;cursor:pointer}
+button:focus-visible,#q:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:12px}
+.seg{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px}
+.lbl{color:var(--muted);font-size:13px;margin-right:2px}
+.seg button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.seg b{font-weight:500;opacity:.75;margin-left:5px}
+#q{flex:1 1 220px;min-width:0;font:inherit;font-size:14px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+thead th{font-size:13px;font-weight:500;color:var(--muted);white-space:nowrap}
+.ic{width:68px}
+.ic img,.ph{display:block;width:48px;height:48px;border-radius:10px}
+.ph{background:var(--soft);color:var(--muted);font-size:20px;font-weight:600;line-height:48px;text-align:center}
+.nm strong{display:block;font-weight:600}
+.nm code{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--muted);overflow-wrap:anywhere}
+.ca,.ve,.te{white-space:nowrap}
+.te,.no{font-size:13px}
+.te{color:var(--muted)}
+.tag{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:1px 6px 1px 0;font-size:12px;white-space:nowrap}
+tr.grp th{background:var(--soft);font-size:14px;font-weight:600;padding:6px 10px}
+tr.grp span{color:var(--muted);font-weight:400;margin-left:6px}
+#empty td{text-align:center;color:var(--muted);padding:32px 10px}
+footer{margin-top:24px;color:var(--muted);font-size:13px}
+footer p{margin:4px 0}
+[hidden]{display:none!important}
+@media (max-width:700px){
+.wrap{padding-top:16px}
+h1{font-size:21px}
+thead{display:none}
+table,tbody,tr.grp,tr.grp th,#empty,#empty td{display:block}
+tr[data-kind]{display:grid;grid-template-columns:48px auto auto 1fr;grid-template-areas:"ic nm nm nm" "ic co ca ve" "ic te te te" "ic no no no";gap:1px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+tr[data-kind] td{padding:0;border:0;min-width:0}
+.ic{grid-area:ic;width:auto}.nm{grid-area:nm}.co{grid-area:co}.ca{grid-area:ca}.ve{grid-area:ve}.te{grid-area:te}.no{grid-area:no}
+.co,.ca,.ve{font-size:13px;color:var(--muted)}
+.ve::before{content:"v"}
+.no:empty{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="top">
+<h1 data-t="title">{{t:title}}</h1>
+<button id="lang" type="button" lang="zh-CN" hidden>中文</button>
+</div>
+<p class="lead" data-t="lead">{{t:lead}}</p>
+</header>
+<main>
+<div class="bar" id="bar" hidden>
+<div class="seg" id="kind">
+<button type="button" data-v="all"><span data-t="all">{{t:all}}</span><b>{{count.all}}</b></button>
+<button type="button" data-v="game"><span data-t="game">{{t:game}}</span><b>{{count.game}}</b></button>
+<button type="button" data-v="app"><span data-t="app">{{t:app}}</span><b>{{count.app}}</b></button>
+</div>
+<div class="seg" id="group">
+<span class="lbl" data-t="groupBy">{{t:groupBy}}</span>
+<button type="button" data-v="none" data-t="none">{{t:none}}</button>
+<button type="button" data-v="company" data-t="company">{{t:company}}</button>
+<button type="button" data-v="category" data-t="category">{{t:category}}</button>
+</div>
+<input id="q" type="search" autocomplete="off" placeholder="{{t:search}}" aria-label="{{t:search}}">
+</div>
+<table id="list">
+<thead><tr><th><span hidden>Icon</span></th><th data-t="colName">{{t:colName}}</th><th data-t="company">{{t:company}}</th><th data-t="category">{{t:category}}</th><th data-t="colVersion">{{t:colVersion}}</th><th data-t="colTested">{{t:colTested}}</th><th data-t="colNotes">{{t:colNotes}}</th></tr></thead>
+<tbody>
+{{rows}}
+<tr id="empty" hidden><td colspan="7" data-t="empty">{{t:empty}}</td></tr>
+</tbody>
+</table>
+</main>
+<footer>
+<p data-t="trademark">{{t:trademark}}</p>
+<p><a href="https://github.com/poping520/OGPlay">OGPlay</a> · <a href="https://github.com/poping520/ogplay-site/issues" data-t="report">{{t:report}}</a> · <span data-t="updated">{{t:updated}}</span> {{updated}}</p>
+</footer>
+</div>
+<script type="application/json" id="i18n">{{i18n}}</script>
+<script>
+(() => {
+  const T = JSON.parse(document.getElementById("i18n").textContent);
+  const $ = (s) => document.querySelector(s);
+  const body = $("#list tbody"), empty = $("#empty"), q = $("#q");
+  const rows = [...body.querySelectorAll("tr[data-kind]")];
+  const params = new URLSearchParams(location.search);
+  const auto = /^zh\b/i.test(navigator.language) ? "zh" : "en";
+  let saved = null;
+  try { saved = localStorage.getItem("ogplay.lang"); } catch (e) {}
+  const pick = (v, ok, d) => (ok.includes(v) ? v : d);
+  const st = {
+    lang: pick(params.get("lang") || saved, ["en", "zh"], auto),
+    kind: pick(params.get("kind"), ["all", "game", "app"], "all"),
+    group: pick(params.get("group"), ["none", "company", "category"], "none"),
+  };
+  q.value = params.get("q") || "";
+  const t = (k) => T[st.lang][k] ?? T.en[k] ?? k;
+
+  function translate() {
+    document.documentElement.lang = st.lang === "zh" ? "zh-CN" : "en";
+    document.title = t("title");
+    for (const el of document.querySelectorAll("[data-t]")) el.textContent = t(el.dataset.t);
+    q.placeholder = t("search");
+    q.setAttribute("aria-label", t("search"));
+    const lang = $("#lang");
+    lang.textContent = st.lang === "zh" ? "English" : "中文";
+    lang.lang = st.lang === "zh" ? "en" : "zh-CN";
+  }
+
+  function render() {
+    const needle = q.value.trim().toLowerCase();
+    const shown = rows.filter((r) => (st.kind === "all" || r.dataset.kind === st.kind) &&
+      (!needle || r.dataset.s.includes(needle)));
+    const visible = new Set(shown);
+    const out = document.createDocumentFragment();
+    for (const r of rows) r.hidden = !visible.has(r);
+    if (st.group === "none") {
+      out.append(...rows);
+    } else {
+      const key = st.group === "company" ? "company" : "cat";
+      const label = (g) => (key === "cat" ? t("c." + g) : g);
+      const groups = new Map();
+      for (const r of shown) {
+        const g = r.dataset[key];
+        if (!groups.has(g)) groups.set(g, []);
+        groups.get(g).push(r);
+      }
+      const order = [...groups].sort((a, b) => b[1].length - a[1].length ||
+        label(a[0]).localeCompare(label(b[0]), st.lang));
+      for (const [g, members] of order) {
+        const tr = document.createElement("tr"), th = document.createElement("th"),
+          n = document.createElement("span");
+        tr.className = "grp";
+        th.colSpan = 7;
+        n.textContent = members.length;
+        th.append(label(g), n);
+        tr.append(th);
+        out.append(tr, ...members);
+      }
+      out.append(...rows.filter((r) => !visible.has(r)));
+    }
+    empty.hidden = shown.length > 0;
+    out.append(empty);
+    body.replaceChildren(out);
+    for (const b of document.querySelectorAll("#kind button")) b.setAttribute("aria-pressed", b.dataset.v === st.kind);
+    for (const b of document.querySelectorAll("#group button")) b.setAttribute("aria-pressed", b.dataset.v === st.group);
+
+    const p = new URLSearchParams();
+    if (st.lang !== auto) p.set("lang", st.lang);
+    if (st.kind !== "all") p.set("kind", st.kind);
+    if (st.group !== "none") p.set("group", st.group);
+    if (q.value.trim()) p.set("q", q.value.trim());
+    const s = p.toString();
+    history.replaceState(null, "", s ? "?" + s : location.pathname);
+  }
+
+  $("#kind").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (b) { st.kind = b.dataset.v; render(); }
+  });
+  $("#group").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (b) { st.group = b.dataset.v; render(); }
+  });
+  q.addEventListener("input", render);
+  $("#lang").addEventListener("click", () => {
+    st.lang = st.lang === "zh" ? "en" : "zh";
+    try { localStorage.setItem("ogplay.lang", st.lang); } catch (e) {}
+    translate();
+    render();
+  });
+
+  $("#bar").hidden = false;
+  $("#lang").hidden = false;
+  translate();
+  render();
+})();
+</script>
+</body>
+</html>
