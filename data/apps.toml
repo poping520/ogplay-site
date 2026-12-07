@@ -160,6 +160,8 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 [[entry]]
 package = "com.amazon.games.Tales"
 name.en-US = "Tales"
+name.zh-CN = "深空传说"
+name.zh-TW = "深空傳說"
 kind = "game"
 company = "Amazon Games"
 category = "adventure"

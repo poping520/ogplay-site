@@ -208,3 +208,9 @@ com.khg.doorkickers → zh-TW → 破門而入
 com.ubisoft.rayman.fiestarun → zh-TW → 雷曼：嘉年華
 
 记忆不确定的 GT Racing: Hyundai Edition 采用上表建议译法「GT赛车：现代特别版」，现代指 Hyundai。Monzo 没有确定中文标题、Tales 的完整游戏身份未确认，这两个条目继续回退英文，不加入猜测名称。
+
+7. Tales 用户指定名称（2026-12-07）
+
+com.amazon.games.Tales → zh-CN → 深空传说
+com.amazon.games.Tales → zh-TW → 深空傳說
+依据：用户明确指定 Tales 使用「深空传说」；繁体采用对应字形。本项作为用户选定译名录入，取代前文 Tales 暂不填写的决定，不标记为独立核实的官方名称。
