@@ -1,0 +1,90 @@
+其他语言游戏名称补充依据
+日期：2026-12-07
+
+范围：用户要求将上一轮已确认的 15 个缺失语言项写入代码。涉及 7 个游戏；没有改动既有名称、备注或其他条目字段。
+名称沿用发行商官网或开发者商店介绍中的写法；主标题与副标题以冒号连接，省略注册商标符号。pt-BR 使用巴西地区来源。
+
+1. 名称及来源
+
+com.gameloft.android.ANMP.GloftG4HM → ja-JP → ギャングスターRIO：City of Saints
+  依据：Gameloft 日文产品页标题
+  来源：https://www.gameloft.com/ja/game/gangstar-rio/
+
+com.gameloft.android.ANMP.GloftG4HM → ko-KR → 갱스터 리오: 성자의 도시
+  依据：Gameloft 韩文产品页主标题与副标题
+  来源：https://www.gameloft.com/ko/game/gangstar-rio/
+
+com.gameloft.android.ANMP.GloftG4HM → es-ES → Gangstar Río: Ciudad de Santos
+  依据：Gameloft 西班牙文产品页主标题与副标题；保留 Río 的重音
+  来源：https://www.gameloft.com/es/game/gangstar-rio/
+
+com.gameloft.android.ANMP.GloftG4HM → pt-BR → Gangstar Rio: Cidade dos Santos
+  依据：Gameloft 巴西葡语产品页主标题与副标题，来源明确为 pt-br
+  来源：https://www.gameloft.com/pt-br/game/gangstar-rio
+
+com.gameloft.android.ANMP.GloftG4HM → fr-FR → Gangstar Rio : Ville des Saints
+  依据：Gameloft 法文产品页主标题与副标题
+  来源：https://www.gameloft.com/fr/game/gangstar-rio/
+
+com.g5e.islandcastawaypg.android → ja-JP → The Island Castaway: ロストワールド
+  依据：G5 日文产品页标题，省略注册商标符号
+  来源：https://www.g5.com/ja/games/island-castaway-lost-world
+
+com.g5e.islandcastawaypg.android → ko-KR → The Island Castaway: 잃어버린 세계
+  依据：G5 韩文产品页标题，省略注册商标符号
+  来源：https://www.g5.com/ko/games/island-castaway-lost-world
+
+com.g5e.islandcastawaypg.android → ru-RU → The Island Castaway: Затерянный Мир
+  依据：G5 俄文产品页标题，省略注册商标符号并保留原大小写
+  来源：https://www.g5.com/ru/games/island-castaway-lost-world
+
+com.g5e.islandcastawaypg.android → fr-FR → The Island Castaway : le Monde perdu
+  依据：G5 法文产品页标题，省略注册商标符号并保留原大小写
+  来源：https://www.g5.com/fr/games/island-castaway-lost-world
+
+com.disney.WMW → ja-JP → スワンピーのお風呂パニック！
+  依据：Disney 日本 App Store 完整标题，采用完整名称而非桌面短标签 Swampy
+  来源：https://apps.apple.com/jp/app/id449735650
+
+com.disney.WMW → ko-KR → 스왐피는 어디에
+  依据：Disney 韩国 App Store 完整标题
+  来源：https://apps.apple.com/kr/app/id449735650
+
+com.gameloft.android.ANMP.GloftM4HM → ja-JP → モダンコンバット4：Zero Hour
+  依据：Gameloft 日文产品页完整标题
+  来源：https://www.gameloft.com/ja/game/modern-combat-4/
+
+com.gameloft.android.ANMP.GloftWBHM → ja-JP → ワイルド ブラッド
+  依据：Gameloft 日文产品页推荐游戏栏对 Wild Blood 的正式用名
+  来源：https://www.gameloft.com/ja/game/modern-combat-4/
+
+com.ustwo.monumentvalley → ja-JP → モニュメントバレー
+  依据：ustwo 日本 App Store 开发者介绍中的作品名称；商店标题本身仍为英文
+  来源：https://apps.apple.com/jp/app/monument-valley/id728293409
+
+com.KickBack.LostEchoAdventure → ja-JP → ロスト・エコー
+  依据：KickBack 日本 App Store 开发者介绍中的作品名称；商店标题本身仍为英文
+  来源：https://apps.apple.com/jp/app/lost-echo/id693045097
+
+2. 保留英文回退的例子
+
+The Sims 3 的巴西官网仍使用 The Sims 3，未填重复 pt-BR 名称：
+https://www.ea.com/pt-br/games/the-sims-3
+Plants vs. Zombies 的巴西官网仍使用 Plants vs. Zombies，未自行翻译或填重复 pt-BR 名称：
+https://www.ea.com/pt-br/games/plants-vs-zombies/plants-vs-zombies
+
+3. 构建与页面验证
+
+$ python3 tools/build.py
+wrote site/compat/index.html (93029 bytes)
+$ python3 tools/build.py --check
+up to date
+$ git diff --check
+退出码 0，无输出。
+
+结构比对：仅新增上述 15 个语言名称，全部 74 个条目的已有英文/译名和其他字段保持原样；15 个新名称均准确写入 i18n JSON。
+
+浏览器：http://localhost:8765/compat/
+六种语言（ja-JP、ko-KR、ru-RU、es-ES、pt-BR、fr-FR）各检查 none/company/category 三种分组，共 18 组；每组 74 个条目的显示与回退均正确，Intl.Collator 排序检查无错误。
+在 en-US 页面逐一搜索 15 个新名称，均只显示对应游戏，全部通过。
+控制台 error / warn：[]。

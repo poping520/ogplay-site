@@ -134,6 +134,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 [[entry]]
 package = "com.ustwo.monumentvalley"
 name.en-US = "Monument Valley"
+name.ja-JP = "モニュメントバレー"
 name.zh-CN = "纪念碑谷"
 name.zh-TW = "紀念碑谷"
 kind = "game"
@@ -185,6 +186,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 [[entry]]
 package = "com.gameloft.android.ANMP.GloftWBHM"
 name.en-US = "Wild Blood"
+name.ja-JP = "ワイルド ブラッド"
 name.zh-CN = "狂野之血"
 name.zh-TW = "狂野之血"
 kind = "game"
@@ -220,6 +222,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 [[entry]]
 package = "com.KickBack.LostEchoAdventure"
 name.en-US = "Lost Echo"
+name.ja-JP = "ロスト・エコー"
 name.zh-CN = "回声迷踪"
 name.zh-TW = "回聲迷蹤"
 kind = "game"
@@ -358,6 +361,8 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 [[entry]]
 package = "com.disney.WMW"
 name.en-US = "Where's My Water?"
+name.ja-JP = "スワンピーのお風呂パニック！"
+name.ko-KR = "스왐피는 어디에"
 name.zh-CN = "鳄鱼小顽皮爱洗澡"
 name.zh-TW = "鱷魚小頑皮愛洗澡"
 kind = "game"
@@ -496,6 +501,10 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 [[entry]]
 package = "com.g5e.islandcastawaypg.android"
 name.en-US = "The Island Castaway: Lost World"
+name.ja-JP = "The Island Castaway: ロストワールド"
+name.ko-KR = "The Island Castaway: 잃어버린 세계"
+name.ru-RU = "The Island Castaway: Затерянный Мир"
+name.fr-FR = "The Island Castaway : le Monde perdu"
 name.zh-CN = "The Island Castaway：失落世界"
 name.zh-TW = "The Island Castaway：失落的世界"
 kind = "game"
@@ -582,6 +591,11 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 [[entry]]
 package = "com.gameloft.android.ANMP.GloftG4HM"
 name.en-US = "Gangstar Rio: City of Saints"
+name.ja-JP = "ギャングスターRIO：City of Saints"
+name.ko-KR = "갱스터 리오: 성자의 도시"
+name.es-ES = "Gangstar Río: Ciudad de Santos"
+name.pt-BR = "Gangstar Rio: Cidade dos Santos"
+name.fr-FR = "Gangstar Rio : Ville des Saints"
 name.zh-CN = "里约热内卢：圣徒之城"
 name.zh-TW = "孤膽車神之里約熱內盧：聖徒之城"
 kind = "game"
@@ -604,6 +618,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 [[entry]]
 package = "com.gameloft.android.ANMP.GloftM4HM"
 name.en-US = "Modern Combat 4: Zero Hour"
+name.ja-JP = "モダンコンバット4：Zero Hour"
 name.zh-CN = "现代战争4：决战时刻"
 name.zh-TW = "現代戰爭4：決戰時刻"
 kind = "game"
