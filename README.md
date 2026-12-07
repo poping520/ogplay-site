@@ -21,6 +21,10 @@ Requires Python 3.11+.
 1. Add an `[[entry]]` to `data/apps.toml` and bump `updated`.
 2. Import its icon from an OGPlay library (needs Pillow; existing icons are kept unless `--force`):
 
+   The importer reads `<library>/*/instance.toml` to match packages to
+   `<library>/<instance>/app/icon.png`. Instance directory names may differ from
+   package names; if a package has multiple instances, the highest `version_code` wins.
+
    ```bash
    python3 tools/build.py import-icons ~/Library/Application\ Support/OGPlay/library
    ```

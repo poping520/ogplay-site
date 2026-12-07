@@ -13,7 +13,7 @@
 #   resolution  "<width>x<height>" set for this title                optional
 #   notes       { en = "...", zh = "..." }                           optional
 
-updated = "2026-11-17"
+updated = "2026-12-07"
 
 [[entry]]
 package = "org.ogplay.sweetshop"
@@ -22,7 +22,7 @@ kind = "game"
 company = "OGPlay"
 category = "casual"
 version = "1.0"
-tested = { ogplay = "0.1.0", platforms = ["macos"] }
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
 notes = { en = "OGPlay's own demo game", zh = "OGPlay 自带演示游戏" }
 
 [[entry]]
@@ -31,8 +31,8 @@ name = "Angry Birds"
 kind = "game"
 company = "Rovio"
 category = "puzzle"
-version = "2.3.0"
-tested = { ogplay = "0.1.0", platforms = ["macos"] }
+version = "8.0.3"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.gameloft.android.GAND.GloftAPHP"
@@ -41,7 +41,7 @@ kind = "game"
 company = "Gameloft"
 category = "racing"
 version = "1.3.2"
-tested = { ogplay = "0.1.0", platforms = ["macos"] }
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.gameloft.android.GAND.GloftAsphalt5.asphalt5"
@@ -51,17 +51,17 @@ company = "Gameloft"
 category = "racing"
 version = "1.1.3"
 resolution = "800x480"
-tested = { ogplay = "0.1.0", platforms = ["macos"] }
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
 notes = { en = "Samsung build", zh = "三星版" }
 
 [[entry]]
-package = "com.madfingergames.deadtrigger"
+package = "com.madfingergames.deadtrigger.mi"
 name = "Dead Trigger"
 kind = "game"
 company = "MADFINGER Games"
 category = "shooter"
-version = "1.1.0"
-tested = { ogplay = "0.1.0", platforms = ["macos"] }
+version = "1.8.3"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.gameloft.android.GAND.GloftDUNQ.DungeonHunter"
@@ -71,7 +71,7 @@ company = "Gameloft"
 category = "rpg"
 version = "3.5.5"
 resolution = "1024x600"
-tested = { ogplay = "0.1.0", platforms = ["macos"] }
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
 notes = { en = "Samsung P1000 tablet build", zh = "三星 P1000 平板版" }
 
 [[entry]]
@@ -82,7 +82,7 @@ company = "BitMonster"
 category = "adventure"
 version = "1.06"
 store = "amazon"
-tested = { ogplay = "0.1.0", platforms = ["macos"] }
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.ustwo.monumentvalley"
@@ -91,7 +91,7 @@ kind = "game"
 company = "ustwo"
 category = "puzzle"
 version = "2.5.18"
-tested = { ogplay = "0.1.0", platforms = ["macos"] }
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.popcap.pvz_row"
@@ -99,9 +99,9 @@ name = "Plants vs. Zombies"
 kind = "game"
 company = "PopCap Games / EA"
 category = "strategy"
-version = "8.1.0"
+version = "8.1.0 / 6.0.1"
 store = "amazon"
-tested = { ogplay = "0.1.0", platforms = ["macos"] }
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.amazon.games.Tales"
@@ -112,7 +112,7 @@ category = "adventure"
 version = "1.0.0"
 store = "amazon"
 resolution = "2560x1600"
-tested = { ogplay = "0.1.0", platforms = ["macos"] }
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.g5e.islandcastaway.full"
@@ -121,17 +121,16 @@ kind = "game"
 company = "G5 Entertainment"
 category = "simulation"
 version = "1.3"
-tested = { ogplay = "0.1.0", platforms = ["macos"] }
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
-package = "com.gameloft.android.GAND.GloftWBSS"
+package = "com.gameloft.android.ANMP.GloftWBHM"
 name = "Wild Blood"
 kind = "game"
 company = "Gameloft"
 category = "action"
-version = "1.0.4"
-store = "samsung"
-tested = { ogplay = "0.1.0", platforms = ["macos"] }
+version = "1.1.5"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.rockstar.gta3"
@@ -140,7 +139,7 @@ kind = "game"
 company = "Rockstar Games"
 category = "action"
 version = "1.6"
-tested = { ogplay = "0.1.0", platforms = ["macos"] }
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.rockstargames.gtasa"
@@ -149,4 +148,551 @@ kind = "game"
 company = "Rockstar Games"
 category = "action"
 version = "1.08"
-tested = { ogplay = "0.1.0", platforms = ["macos"] }
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.KickBack.LostEchoAdventure"
+name = "Lost Echo"
+kind = "game"
+company = "KickBack"
+category = "adventure"
+version = "1.9.13"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.Phosphor.Horn.Paid"
+name = "Horn"
+kind = "game"
+company = "Phosphor Games"
+category = "adventure"
+version = "1.3.2.7"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.activision.callofduty.striketeam"
+name = "Call of Duty: Strike Team"
+kind = "game"
+company = "Activision"
+category = "shooter"
+version = "1.0.40"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.amazon.games.lostwithin"
+name = "Lost Within"
+kind = "game"
+company = "Amazon Games"
+category = "adventure"
+version = "1.00"
+store = "amazon"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.amazon.games.tilmorningslight"
+name = "Til Morning's Light"
+kind = "game"
+company = "Amazon Games"
+category = "adventure"
+version = "1.0"
+store = "amazon"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.bossastudios.ss13touch"
+name = "Surgeon Simulator"
+kind = "game"
+company = "Bossa Studios"
+category = "simulation"
+version = "1.1"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.com2us.inotia3.normal.freefull.google.global.android.common"
+name = "Inotia 3: Children of Carnia"
+kind = "game"
+company = "Com2uS"
+category = "rpg"
+version = "1.4.5"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.com2us.inotia4.normal.freefull.google.global.android.common"
+name = "Inotia 4"
+kind = "game"
+company = "Com2uS"
+category = "rpg"
+version = "1.3.0"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.crescentmoongames.aralon"
+name = "Aralon: Sword and Shadow"
+kind = "game"
+company = "Crescent Moon Games"
+category = "rpg"
+version = "4.53"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.crescentmoongames.ravensword2"
+name = "Ravensword: Shadowlands"
+kind = "game"
+company = "Crescent Moon Games"
+category = "rpg"
+version = "1.3"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.disney.TempleRunOz.goo"
+name = "Temple Run: Oz"
+kind = "game"
+company = "Disney"
+category = "action"
+version = "1.7.0"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.disney.WMP"
+name = "Where's My Perry?"
+kind = "game"
+company = "Disney"
+category = "puzzle"
+version = "1.7.1"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.disney.WMW"
+name = "Where's My Water?"
+kind = "game"
+company = "Disney"
+category = "puzzle"
+version = "1.13.1"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.disney.brave_google"
+name = "Temple Run: Brave"
+kind = "game"
+company = "Disney"
+category = "action"
+version = "1.6.0"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.ea.games.meinfiltrator_gamepad"
+name = "Mass Effect: Infiltrator"
+kind = "game"
+company = "EA"
+category = "shooter"
+version = "1.0.58"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+notes = { en = "Gamepad edition", zh = "手柄版" }
+
+[[entry]]
+package = "com.ea.games.nfs13_row"
+name = "Need for Speed: Most Wanted"
+kind = "game"
+company = "EA"
+category = "racing"
+version = "1.3.128"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.ea.spymouse_row"
+name = "SPY mouse"
+kind = "game"
+company = "EA"
+category = "puzzle"
+version = "1.0.7"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.eamobile.nfshp_row_wf"
+name = "Need for Speed: Hot Pursuit"
+kind = "game"
+company = "EA"
+category = "racing"
+version = "1.0.62"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.eamobile.nfsshift_row_wf"
+name = "Need for Speed: Shift"
+kind = "game"
+company = "EA"
+category = "racing"
+version = "2.0.8"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.eamobile.sims3_row_qwf"
+name = "The Sims 3"
+kind = "game"
+company = "EA"
+category = "simulation"
+version = "1.6.11"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.elevenbitstudios.AnomalyKorea"
+name = "Anomaly Korea"
+kind = "game"
+company = "11 bit studios"
+category = "strategy"
+version = "1.03"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.elevenbitstudios.AnomalyWarzoneEarthHD"
+name = "Anomaly Warzone Earth HD"
+kind = "game"
+company = "11 bit studios"
+category = "strategy"
+version = "1.18"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.g5e.islandcastaway2.full"
+name = "The Island: Castaway 2"
+kind = "game"
+company = "G5 Entertainment"
+category = "simulation"
+version = "1.2"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.g5e.islandcastawaypg.android"
+name = "The Island Castaway: Lost World"
+kind = "game"
+company = "G5 Entertainment"
+category = "simulation"
+version = "1.5"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.g5e.lettersfull.full"
+name = "Letters from Nowhere"
+kind = "game"
+company = "G5 Entertainment"
+category = "adventure"
+version = "1.3.1"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.gameloft.android.AMAZ.GloftKRAS"
+name = "The Dark Knight Rises"
+kind = "game"
+company = "Gameloft"
+category = "action"
+version = "1.1.6"
+store = "amazon"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.gameloft.android.ANMP.GloftA7HM"
+name = "Asphalt 7"
+kind = "game"
+company = "Gameloft"
+category = "racing"
+version = "1.1.2h"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.gameloft.android.ANMP.GloftASHM"
+name = "The Amazing Spider-Man 2"
+kind = "game"
+company = "Gameloft"
+category = "action"
+version = "1.2.8d"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.gameloft.android.ANMP.GloftD3HM"
+name = "Dungeon Hunter 3"
+kind = "game"
+company = "Gameloft"
+category = "rpg"
+version = "1.5.2c"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.gameloft.android.ANMP.GloftD4HM"
+name = "Dungeon Hunter 4"
+kind = "game"
+company = "Gameloft"
+category = "rpg"
+version = "2.0.1f"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.gameloft.android.ANMP.GloftG4HM"
+name = "Gangstar Rio: City of Saints"
+kind = "game"
+company = "Gameloft"
+category = "action"
+version = "1.2.2b"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.gameloft.android.ANMP.GloftGTHY"
+name = "GT Racing: Hyundai Edition"
+kind = "game"
+company = "Gameloft"
+category = "racing"
+version = "1.0.0"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.gameloft.android.ANMP.GloftM4HM"
+name = "Modern Combat 4: Zero Hour"
+kind = "game"
+company = "Gameloft"
+category = "shooter"
+version = "1.2.3e"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.gameloft.android.GAND.GloftAMHP"
+name = "The Amazing Spider-Man"
+kind = "game"
+company = "Gameloft"
+category = "action"
+version = "1.1.6"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.gameloft.android.GAND.GloftD2SS"
+name = "Dungeon Hunter 2"
+kind = "game"
+company = "Gameloft"
+category = "rpg"
+version = "1.0.2"
+store = "samsung"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.gameloft.android.GAND.GloftHAWX.hawx"
+name = "Tom Clancy's H.A.W.X."
+kind = "game"
+company = "Gameloft"
+category = "simulation"
+version = "1.0.2"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.gameloft.android.GAND.GloftM3HP"
+name = "Modern Combat 3: Fallen Nation"
+kind = "game"
+company = "Gameloft"
+category = "shooter"
+version = "1.1.1"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.gameloft.android.GAND.GloftM3SS"
+name = "Modern Combat 3: Fallen Nation"
+kind = "game"
+company = "Gameloft"
+category = "shooter"
+version = "1.1.2"
+store = "samsung"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.gameloft.android.GAND.GloftN3SS"
+name = "N.O.V.A. 3"
+kind = "game"
+company = "Gameloft"
+category = "shooter"
+version = "1.0.6"
+store = "samsung"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.gamevil.zenonia4.global"
+name = "Zenonia 4"
+kind = "game"
+company = "GAMEVIL"
+category = "rpg"
+version = "1.2.3"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.gamevil.zenonia5.global"
+name = "Zenonia 5"
+kind = "game"
+company = "GAMEVIL"
+category = "rpg"
+version = "1.2.8"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.imangi.templerun"
+name = "Temple Run"
+kind = "game"
+company = "Imangi Studios"
+category = "action"
+version = "1.6.2"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.khg.doorkickers"
+name = "Door Kickers"
+kind = "game"
+company = "KillHouse Games"
+category = "strategy"
+version = "1.0.5"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.madfingergames.deadtrigger2"
+name = "Dead Trigger 2"
+kind = "game"
+company = "MADFINGER Games"
+category = "shooter"
+version = "1.0.0"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.madfingergames.monzo.allinone"
+name = "Monzo"
+kind = "game"
+company = "MADFINGER Games"
+category = "simulation"
+version = "0.4.0"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.madfingergames.shadowgun"
+name = "Shadowgun"
+kind = "game"
+company = "MADFINGER Games"
+category = "shooter"
+version = "1.7.0"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.microids.redjohnsonchroniclesGP"
+name = "Red Johnson's Chronicles"
+kind = "game"
+company = "Microids"
+category = "adventure"
+version = "1.0.5"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.namcobandaigames.ridgeracerss"
+name = "Ridge Racer Slipstream"
+kind = "game"
+company = "Bandai Namco"
+category = "racing"
+version = "2.5.4"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.osao.chronology"
+name = "Chronology"
+kind = "game"
+company = "Osao Games"
+category = "puzzle"
+version = "1.7"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.pastagames.ro1mobile"
+name = "Rayman Jungle Run"
+kind = "game"
+company = "Ubisoft"
+category = "action"
+version = "2.4.3"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.playdead.limbo.full"
+name = "Limbo"
+kind = "game"
+company = "Playdead"
+category = "puzzle"
+version = "1.15"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.rockstargames.gtavc"
+name = "Grand Theft Auto: Vice City"
+kind = "game"
+company = "Rockstar Games"
+category = "action"
+version = "1.07"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.rovio.BadPiggiesHD"
+name = "Bad Piggies HD"
+kind = "game"
+company = "Rovio"
+category = "puzzle"
+version = "1.9.1"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.sega.sonicdash"
+name = "Sonic Dash"
+kind = "game"
+company = "SEGA"
+category = "action"
+version = "5.7.0"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.telltalegames.fables100"
+name = "The Wolf Among Us"
+kind = "game"
+company = "Telltale Games"
+category = "adventure"
+version = "1.0"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.ubisoft.assassin.pirates"
+name = "Assassin's Creed Pirates"
+kind = "game"
+company = "Ubisoft"
+category = "action"
+version = "2.9.1"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.ubisoft.princeofpersia.shadowandflame.ggp"
+name = "Prince of Persia: The Shadow and the Flame"
+kind = "game"
+company = "Ubisoft"
+category = "action"
+version = "2.0.2"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.ubisoft.rayman.fiestarun"
+name = "Rayman Fiesta Run"
+kind = "game"
+company = "Ubisoft"
+category = "action"
+version = "1.4.2"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.vividgames.godfire"
+name = "Godfire: Rise of Prometheus"
+kind = "game"
+company = "Vivid Games"
+category = "action"
+version = "1.1.16"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "org.ubisoft.premium.POPClassic"
+name = "Prince of Persia Classic"
+kind = "game"
+company = "Ubisoft"
+category = "action"
+version = "2.1"
+tested = { ogplay = "0.5.0", platforms = ["macos"] }

@@ -4,7 +4,9 @@
   python3 tools/build.py                       write site/compat/index.html
   python3 tools/build.py --check               fail if the committed page is out of date
   python3 tools/build.py import-icons <dir>    copy icons from an OGPlay library folder
-                                               (<dir>/<package>/icon.png; needs Pillow)
+                                               (<dir>/<instance>/app/icon.png; needs Pillow)
+                                               (package/version_code from instance.toml;
+                                                highest version_code per package wins)
 """
 
 from __future__ import annotations
@@ -56,11 +58,14 @@ PLATFORMS = {"macos": "macOS", "windows": "Windows", "linux": "Linux", "android"
 UI = {
     "title": ("OGPlay Compatibility", "OGPlay 兼容列表"),
     "lead": (
-        "Games and apps below reach in-game (or the main screen) on OGPlay with working video "
-        "and audio. Later levels have not been checked one by one, so this does not mean a full "
-        "playthrough works. Other versions of the same title may behave differently.",
-        "以下游戏和应用能在 OGPlay 上进入游戏（应用为进入主界面），画面和声音正常。后续关卡未逐一"
-        "检查，不代表能完整通关；同一作品的其他版本表现可能不同。",
+        "This list only includes games and apps tested by the developer on OGPlay. Other titles "
+        "may also work even if they are not listed here. Listed titles reach in-game or the main "
+        "screen with working video and audio. Later levels have not been checked individually, "
+        "so a full playthrough is not guaranteed. Other versions of the same title may behave "
+        "differently.",
+        "本列表仅收录开发者在 OGPlay 上实际测试过的游戏和应用，未列出的作品也可能正常运行。"
+        "已收录的作品均能进入游戏或主界面，画面和声音正常。后续关卡未逐一检查，不代表能完整通关；"
+        "同一作品的其他版本表现可能不同。",
     ),
     "all": ("All", "全部"),
     "game": ("Games", "游戏"),
@@ -212,13 +217,24 @@ def import_icons(library: Path, force: bool) -> None:
     from PIL import Image
 
     data = load()
+    sources: dict[str, tuple[int, Path]] = {}
+    for instance in sorted(library.glob("*/instance.toml")):
+        # Only read the needed scalars: OGPlay also writes display_name.<locale>
+        # alongside display_name, which conflicts under standard TOML parsing.
+        metadata = tomllib.loads("\n".join(
+            line for line in instance.read_text(encoding="utf-8").splitlines()
+            if re.match(r"^\s*(package|version_code)\s*=", line)
+        ))
+        package, version_code = metadata["package"], metadata["version_code"]
+        if package not in sources or version_code > sources[package][0]:
+            sources[package] = (version_code, instance.parent / "app" / "icon.png")
     ICONS.mkdir(parents=True, exist_ok=True)
     for e in data["entry"]:
-        source = library / e["package"] / "icon.png"
+        source = sources.get(e["package"], (0, None))[1]
         target = ICONS / f"{e['package']}.webp"
         if target.exists() and not force:
             print(f"keep     {e['package']}")
-        elif not source.is_file():
+        elif source is None or not source.is_file():
             print(f"missing  {e['package']}")
         else:
             image = Image.open(source).convert("RGBA")
@@ -231,7 +247,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     parser.add_argument("--check", action="store_true", help="verify the committed page is current")
     sub = parser.add_subparsers(dest="command")
-    icons = sub.add_parser("import-icons", help="convert <dir>/<package>/icon.png to WebP")
+    icons = sub.add_parser("import-icons", help="convert <dir>/<instance>/app/icon.png to WebP",
+                           description="Read */instance.toml and import app/icon.png from the "
+                           "highest version_code instance for each package (needs Pillow).")
     icons.add_argument("library", type=Path)
     icons.add_argument("--force", action="store_true", help="overwrite existing icons")
     args = parser.parse_args()
