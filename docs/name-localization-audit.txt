@@ -1,0 +1,574 @@
+游戏名称本地化取舍与验证报告
+日期：2026-12-07
+
+数据源：~/Library/Application Support/OGPlay/library/*/instance.toml，仅只读。
+74 个条目共 75 个库实例（Plants vs. Zombies 两个版本的语言标签相同）。
+英文名称全部从原 apps.toml 逐字迁移，不用库默认标签改写英文。
+新增 16 个条目的 33 个名称；只采用可识别为作品标题的完整地区语言资源，排除缩写、角色名、字形错误和无法确认的别名。
+没有库标签以外的推测译名；pt-BR 无可靠且不同于英文的标题，本次全部回退英文。
+库资源作为本次名称来源，不将社区译名、媒体称呼或搜索结果中的机翻当作标题。
+
+1. 新增名称：包名 → 语言 → 名称 → 原始依据
+
+org.ogplay.sweetshop → zh-CN → OGPlay 糖果铺 → org.ogplay.sweetshop/instance.toml: display_name = "OGPlay 糖果铺"；OGPlay 自带演示游戏的默认简体中文标题，按内容判定为 zh-CN；不据此生成繁体名。
+com.rovio.angrybirds → ja-JP → アングリーバード → com.rovio.angrybirds/instance.toml: display_name.ja = "アングリーバード"
+com.ustwo.monumentvalley → zh-CN → 纪念碑谷 → com.ustwo.monumentvalley/instance.toml: display_name.zh-CN = "纪念碑谷"
+com.ustwo.monumentvalley → zh-TW → 紀念碑谷 → com.ustwo.monumentvalley/instance.toml: display_name.zh-TW = "紀念碑谷"
+com.popcap.pvz_row → zh-CN → 植物大战僵尸 → com.popcap.pvz_row/instance.toml: display_name.zh-CN = "植物大战僵尸"；com.popcap.pvz_row-2/instance.toml: display_name.zh-CN = "植物大战僵尸"
+com.popcap.pvz_row → zh-TW → 植物大戰僵屍 → com.popcap.pvz_row/instance.toml: display_name.zh-TW = "植物大戰僵屍"；com.popcap.pvz_row-2/instance.toml: display_name.zh-TW = "植物大戰僵屍"
+com.popcap.pvz_row → es-ES → Plantas contra Zombis → com.popcap.pvz_row/instance.toml: display_name.es = "Plantas contra Zombis"；com.popcap.pvz_row-2/instance.toml: display_name.es = "Plantas contra Zombis"
+com.popcap.pvz_row → fr-FR → Plantes contre Zombies → com.popcap.pvz_row/instance.toml: display_name.fr = "Plantes contre Zombies"；com.popcap.pvz_row-2/instance.toml: display_name.fr = "Plantes contre Zombies"
+com.g5e.islandcastaway.full → zh-CN → 孤岛余生 → com.g5e.islandcastaway.full/instance.toml: display_name.zh-CN = "孤岛余生"
+com.g5e.islandcastaway.full → ru-RU → Остров: Затерянные в океане → com.g5e.islandcastaway.full/instance.toml: display_name.ru = "Остров: Затерянные в океане"
+com.gameloft.android.ANMP.GloftWBHM → zh-CN → 狂野之血 → com.gameloft.android.ANMP.GloftWBHM/instance.toml: display_name.zh-CN = "狂野之血"
+com.Phosphor.Horn.Paid → zh-CN → 号角 → com.Phosphor.Horn.Paid/instance.toml: display_name.zh = "号角"
+com.com2us.inotia4.normal.freefull.google.global.android.common → zh-CN → 艾诺迪亚4 → com.com2us.inotia4.normal.freefull.google.global.android.common/instance.toml: display_name.zh-CN = "艾诺迪亚4"
+com.com2us.inotia4.normal.freefull.google.global.android.common → zh-TW → 艾諾迪亞4 → com.com2us.inotia4.normal.freefull.google.global.android.common/instance.toml: display_name.zh-TW = "艾諾迪亞4"
+com.com2us.inotia4.normal.freefull.google.global.android.common → ja-JP → イノティア戦記4 → com.com2us.inotia4.normal.freefull.google.global.android.common/instance.toml: display_name.ja = "イノティア戦記4"
+com.com2us.inotia4.normal.freefull.google.global.android.common → ko-KR → 이노티아4 → com.com2us.inotia4.normal.freefull.google.global.android.common/instance.toml: display_name.ko = "이노티아4"
+com.eamobile.sims3_row_qwf → es-ES → Los Sims 3 → com.eamobile.sims3_row_qwf/instance.toml: display_name.es = "Los Sims 3"
+com.eamobile.sims3_row_qwf → fr-FR → Les Sims 3 → com.eamobile.sims3_row_qwf/instance.toml: display_name.fr = "Les Sims 3"
+com.g5e.islandcastaway2.full → ru-RU → Остров: Затерянные в океане 2 → com.g5e.islandcastaway2.full/instance.toml: display_name.ru = "Остров: Затерянные в океане 2"
+com.gameloft.android.ANMP.GloftD3HM → ko-KR → 던전 헌터 3 → com.gameloft.android.ANMP.GloftD3HM/instance.toml: display_name.ko = "던전 헌터 3"
+com.gameloft.android.ANMP.GloftD4HM → zh-CN → 地牢猎手4 → com.gameloft.android.ANMP.GloftD4HM/instance.toml: display_name.ch = "地牢猎手4"；com.gameloft.android.ANMP.GloftD4HM/instance.toml: display_name.sc = "地牢猎手4"；com.gameloft.android.ANMP.GloftD4HM/instance.toml: display_name.zh = "地牢猎手4"；ch/sc 按文字「地牢猎手4」判定为简体，且与 zh 原始资源一致，不按错误键名猜语言。
+com.gameloft.android.ANMP.GloftD4HM → ko-KR → 던전 헌터 4 → com.gameloft.android.ANMP.GloftD4HM/instance.toml: display_name.ko = "던전 헌터 4"
+com.gameloft.android.GAND.GloftN3SS → ko-KR → 노바3 → com.gameloft.android.GAND.GloftN3SS/instance.toml: display_name.ko = "노바3"
+com.gamevil.zenonia4.global → zh-CN → 泽诺尼亚4 → com.gamevil.zenonia4.global/instance.toml: display_name.zh-CN = "泽诺尼亚4"
+com.gamevil.zenonia4.global → zh-TW → 澤諾尼亞4 → com.gamevil.zenonia4.global/instance.toml: display_name.zh-TW = "澤諾尼亞4"
+com.gamevil.zenonia4.global → ja-JP → ゼノニア4 → com.gamevil.zenonia4.global/instance.toml: display_name.ja = "ゼノニア4"
+com.gamevil.zenonia4.global → ko-KR → 제노니아4 → com.gamevil.zenonia4.global/instance.toml: display_name.ko = "제노니아4"
+com.gamevil.zenonia5.global → zh-CN → 泽诺尼亚5 → com.gamevil.zenonia5.global/instance.toml: display_name.zh-CN = "泽诺尼亚5"
+com.gamevil.zenonia5.global → zh-TW → 澤諾尼亞5 → com.gamevil.zenonia5.global/instance.toml: display_name.zh-TW = "澤諾尼亞5"
+com.gamevil.zenonia5.global → ja-JP → ゼノニア5 → com.gamevil.zenonia5.global/instance.toml: display_name.ja = "ゼノニア5"
+com.gamevil.zenonia5.global → ko-KR → 제노니아5 → com.gamevil.zenonia5.global/instance.toml: display_name.ko = "제노니아5"
+com.osao.chronology → zh-CN → 时空穿越 → com.osao.chronology/instance.toml: display_name.zh-CN = "时空穿越"
+com.osao.chronology → ru-RU → Хронология → com.osao.chronology/instance.toml: display_name.ru = "Хронология"
+
+补充核对（名称仍保留原资源写法）：
+Inotia 4 日文完整标题与 Com2uS 的 Google Play 日文页面一致：
+https://play.google.com/store/apps/details?hl=ja&id=com.com2us.inotia4.normal.freefull.google.global.android.common
+Zenonia 4/5 的日文标题与发行商 Google Play 页面同名（4 的商店标题带 ® 和空格，本次采用原 APK 中无商标符号的资源写法）：
+https://play.google.com/store/apps/details?hl=ja&id=com.gamevil.zenonia4.global
+https://play.google.com/store/apps/details?hl=ja&id=com.gamevil.zenonia5.global
+노바3 与 Gameloft 自行发布的韩国上市新闻稿标题一致（뉴스 제공: 게임로프트）：
+https://www.newswire.co.kr/newsRead.php?no=623268
+
+2. 看过但未新增的库标签（逐条，包括默认标签和 LANGS 外的标签）
+
+已作为新增名称依据的标签不在此重复；其他标签均逐条列出。英文语种标签不会覆盖原 apps.toml 的 en-US。
+
+org.ogplay.sweetshop
+  org.ogplay.sweetshop/instance.toml: display_name.en = "OGPlay Sweet Shop"
+    原因：英文资源；en-US 已逐字迁移原站点名称，不用库资源覆盖（含大小写/空格差别）。
+
+com.rovio.angrybirds
+  com.rovio.angrybirds/instance.toml: display_name = "Angry Birds"
+    原因：与 en-US 完全相同；使用英文回退。
+
+com.gameloft.android.GAND.GloftAPHP
+  com.gameloft.android.GAND.GloftAPHP/instance.toml: display_name = "Asphalt 6"
+    原因：与 en-US 完全相同；使用英文回退。
+
+com.gameloft.android.GAND.GloftAsphalt5.asphalt5
+  com.gameloft.android.GAND.GloftAsphalt5.asphalt5/instance.toml: display_name = "Asphalt5"
+    原因：只有大小写/空格等标签排版差别，没有地区化标题；保留原英文。
+
+com.madfingergames.deadtrigger.mi
+  com.madfingergames.deadtrigger.mi/instance.toml: display_name = "Dead Trigger"
+    原因：与 en-US 完全相同；使用英文回退。
+
+com.gameloft.android.GAND.GloftDUNQ.DungeonHunter
+  com.gameloft.android.GAND.GloftDUNQ.DungeonHunter/instance.toml: display_name = "Dungeon Hunter"
+    原因：与 en-US 完全相同；使用英文回退。
+
+com.bitmonster.lili
+  com.bitmonster.lili/instance.toml: display_name = "Lili"
+    原因：与 en-US 完全相同；使用英文回退。
+
+com.ustwo.monumentvalley
+  com.ustwo.monumentvalley/instance.toml: display_name = "Monument Valley"
+    原因：与 en-US 完全相同；使用英文回退。
+
+com.popcap.pvz_row
+  com.popcap.pvz_row/instance.toml: display_name = "Plants vs. Zombies"
+    原因：与 en-US 完全相同；使用英文回退。
+  com.popcap.pvz_row/instance.toml: display_name.de = "Pflanzen gegen Zombies"
+    原因：不在 LANGS 范围内，忽略。
+  com.popcap.pvz_row/instance.toml: display_name.en = "Plants vs. Zombies"
+    原因：英文资源；en-US 已逐字迁移原站点名称，不用库资源覆盖（含大小写/空格差别）。
+  com.popcap.pvz_row/instance.toml: display_name.it = "Piante contro Zombi"
+    原因：不在 LANGS 范围内，忽略。
+  com.popcap.pvz_row/instance.toml: display_name.ru = "Plants vs. Zombies"
+    原因：与 en-US 完全相同；使用英文回退。
+  com.popcap.pvz_row-2/instance.toml: display_name = "Plants vs. Zombies"
+    原因：与 en-US 完全相同；使用英文回退。
+  com.popcap.pvz_row-2/instance.toml: display_name.de = "Pflanzen gegen Zombies"
+    原因：不在 LANGS 范围内，忽略。
+  com.popcap.pvz_row-2/instance.toml: display_name.en = "Plants vs. Zombies"
+    原因：英文资源；en-US 已逐字迁移原站点名称，不用库资源覆盖（含大小写/空格差别）。
+  com.popcap.pvz_row-2/instance.toml: display_name.it = "Piante contro Zombi"
+    原因：不在 LANGS 范围内，忽略。
+  com.popcap.pvz_row-2/instance.toml: display_name.ru = "Plants vs. Zombies"
+    原因：与 en-US 完全相同；使用英文回退。
+
+com.amazon.games.Tales
+  com.amazon.games.Tales/instance.toml: display_name = "Tales"
+    原因：与 en-US 完全相同；使用英文回退。
+
+com.g5e.islandcastaway.full
+  com.g5e.islandcastaway.full/instance.toml: display_name = "The Island: Castaway"
+    原因：与 en-US 完全相同；使用英文回退。
+
+com.gameloft.android.ANMP.GloftWBHM
+  com.gameloft.android.ANMP.GloftWBHM/instance.toml: display_name = "Wild blood"
+    原因：只有大小写/空格等标签排版差别，没有地区化标题；保留原英文。
+
+com.rockstar.gta3
+  com.rockstar.gta3/instance.toml: display_name = "侠盗猎车手3"
+    原因：无语言限定的中文标签「侠盗猎车手3」；未取得发行商使用该中文标题的可靠依据，不把本地 APK 默认标签当作正式译名。
+
+com.rockstargames.gtasa
+  com.rockstargames.gtasa/instance.toml: display_name = "GTA: SA"
+    原因：无语言限定的默认桌面标签；为英文短名/缩写/版本标签，不是可新增的本地化完整标题。
+
+com.KickBack.LostEchoAdventure
+  com.KickBack.LostEchoAdventure/instance.toml: display_name = "Lost Echo"
+    原因：与 en-US 完全相同；使用英文回退。
+
+com.Phosphor.Horn.Paid
+  com.Phosphor.Horn.Paid/instance.toml: display_name = "Horn"
+    原因：与 en-US 完全相同；使用英文回退。
+  com.Phosphor.Horn.Paid/instance.toml: display_name.de = "Horn"
+    原因：不在 LANGS 范围内，忽略。
+  com.Phosphor.Horn.Paid/instance.toml: display_name.es = "Horn"
+    原因：与 en-US 完全相同；使用英文回退。
+  com.Phosphor.Horn.Paid/instance.toml: display_name.fr = "Horn"
+    原因：与 en-US 完全相同；使用英文回退。
+  com.Phosphor.Horn.Paid/instance.toml: display_name.it = "Horn"
+    原因：不在 LANGS 范围内，忽略。
+  com.Phosphor.Horn.Paid/instance.toml: display_name.ja = "Horn"
+    原因：与 en-US 完全相同；使用英文回退。
+  com.Phosphor.Horn.Paid/instance.toml: display_name.ko = "Horn"
+    原因：与 en-US 完全相同；使用英文回退。
+  com.Phosphor.Horn.Paid/instance.toml: display_name.pt = "Horn"
+    原因：与 en-US 完全相同；使用英文回退。
+  com.Phosphor.Horn.Paid/instance.toml: display_name.ru = "Horn"
+    原因：与 en-US 完全相同；使用英文回退。
+
+com.activision.callofduty.striketeam
+  com.activision.callofduty.striketeam/instance.toml: display_name = "Strike Team"
+    原因：无语言限定的默认桌面标签；为英文短名/缩写/版本标签，不是可新增的本地化完整标题。
+
+com.amazon.games.lostwithin
+  com.amazon.games.lostwithin/instance.toml: display_name = "Lost Within"
+    原因：与 en-US 完全相同；使用英文回退。
+
+com.amazon.games.tilmorningslight
+  com.amazon.games.tilmorningslight/instance.toml: display_name = "直到晨曦来临"
+    原因：无语言限定的中文「直到晨曦来临」；无法确认发行商采用该中文标题，不只凭默认标签新增。
+
+com.bossastudios.ss13touch
+  com.bossastudios.ss13touch/instance.toml: display_name = "Surgeon Sim"
+    原因：无语言限定的默认桌面标签；为英文短名/缩写/版本标签，不是可新增的本地化完整标题。
+
+com.com2us.inotia3.normal.freefull.google.global.android.common
+  com.com2us.inotia3.normal.freefull.google.global.android.common/instance.toml: display_name = "Inotia3"
+    原因：无语言限定的默认桌面标签；为英文短名/缩写/版本标签，不是可新增的本地化完整标题。
+
+com.com2us.inotia4.normal.freefull.google.global.android.common
+  com.com2us.inotia4.normal.freefull.google.global.android.common/instance.toml: display_name = "Inotia4"
+    原因：只有大小写/空格等标签排版差别，没有地区化标题；保留原英文。
+  com.com2us.inotia4.normal.freefull.google.global.android.common/instance.toml: display_name.de = "Inotia4"
+    原因：不在 LANGS 范围内，忽略。
+  com.com2us.inotia4.normal.freefull.google.global.android.common/instance.toml: display_name.en = "Inotia4"
+    原因：英文资源；en-US 已逐字迁移原站点名称，不用库资源覆盖（含大小写/空格差别）。
+  com.com2us.inotia4.normal.freefull.google.global.android.common/instance.toml: display_name.fr = "Inotia4"
+    原因：只有大小写/空格等标签排版差别，没有地区化标题；保留原英文。
+
+com.crescentmoongames.aralon
+  com.crescentmoongames.aralon/instance.toml: display_name = "Aralon HD"
+    原因：无语言限定的默认桌面标签；为英文短名/缩写/版本标签，不是可新增的本地化完整标题。
+
+com.crescentmoongames.ravensword2
+  com.crescentmoongames.ravensword2/instance.toml: display_name = "掠夺之剑"
+    原因：无语言限定的「掠夺之剑」；未包含 Shadowlands 副标题，且无法确认发行商完整中文标题。
+
+com.disney.TempleRunOz.goo
+  com.disney.TempleRunOz.goo/instance.toml: display_name = "TempleRunOz"
+    原因：无语言限定的默认桌面标签；为英文短名/缩写/版本标签，不是可新增的本地化完整标题。
+
+com.disney.WMP
+  com.disney.WMP/instance.toml: display_name = "Perry?"
+    原因：无语言限定的默认桌面标签；为英文短名/缩写/版本标签，不是可新增的本地化完整标题。
+  com.disney.WMP/instance.toml: display_name.de = "Perry?"
+    原因：不在 LANGS 范围内，忽略。
+  com.disney.WMP/instance.toml: display_name.es = "Perry?"
+    原因：桌面短名（Perry?/Perry ?/ペリー/페리?/Перри?/泰瑞呢？），不能据此恢复完整官方地区标题。zh 下「泰瑞」亦不能据键名推断为简体地区正式名称。
+  com.disney.WMP/instance.toml: display_name.fr = "Perry ?"
+    原因：桌面短名（Perry?/Perry ?/ペリー/페리?/Перри?/泰瑞呢？），不能据此恢复完整官方地区标题。zh 下「泰瑞」亦不能据键名推断为简体地区正式名称。
+  com.disney.WMP/instance.toml: display_name.it = "Perry?"
+    原因：不在 LANGS 范围内，忽略。
+  com.disney.WMP/instance.toml: display_name.ja = "ペリー"
+    原因：桌面短名（Perry?/Perry ?/ペリー/페리?/Перри?/泰瑞呢？），不能据此恢复完整官方地区标题。zh 下「泰瑞」亦不能据键名推断为简体地区正式名称。
+  com.disney.WMP/instance.toml: display_name.ko = "페리?"
+    原因：桌面短名（Perry?/Perry ?/ペリー/페리?/Перри?/泰瑞呢？），不能据此恢复完整官方地区标题。zh 下「泰瑞」亦不能据键名推断为简体地区正式名称。
+  com.disney.WMP/instance.toml: display_name.nl = "Perry?"
+    原因：不在 LANGS 范围内，忽略。
+  com.disney.WMP/instance.toml: display_name.ru = "Перри?"
+    原因：桌面短名（Perry?/Perry ?/ペリー/페리?/Перри?/泰瑞呢？），不能据此恢复完整官方地区标题。zh 下「泰瑞」亦不能据键名推断为简体地区正式名称。
+  com.disney.WMP/instance.toml: display_name.zh = "泰瑞呢？"
+    原因：桌面短名（Perry?/Perry ?/ペリー/페리?/Перри?/泰瑞呢？），不能据此恢复完整官方地区标题。zh 下「泰瑞」亦不能据键名推断为简体地区正式名称。
+  com.disney.WMP/instance.toml: display_name.zh-HK = "泰瑞呢？"
+    原因：桌面短名（Perry?/Perry ?/ペリー/페리?/Перри?/泰瑞呢？），不能据此恢复完整官方地区标题。zh 下「泰瑞」亦不能据键名推断为简体地区正式名称。
+  com.disney.WMP/instance.toml: display_name.zh-TW = "泰瑞呢？"
+    原因：桌面短名（Perry?/Perry ?/ペリー/페리?/Перри?/泰瑞呢？），不能据此恢复完整官方地区标题。zh 下「泰瑞」亦不能据键名推断为简体地区正式名称。
+
+com.disney.WMW
+  com.disney.WMW/instance.toml: display_name = "Water?"
+    原因：无语言限定的默认桌面标签；为英文短名/缩写/版本标签，不是可新增的本地化完整标题。
+  com.disney.WMW/instance.toml: display_name.de = "Swampy?"
+    原因：不在 LANGS 范围内，忽略。
+  com.disney.WMW/instance.toml: display_name.es = "Swampy"
+    原因：桌面短名/角色名（Water?/Swampy/Свомпи）；不是完整标题。zh、zh-HK、zh-TW 内容也是英文 Swampy，不能凭中文键自行翻译。
+  com.disney.WMW/instance.toml: display_name.fr = "Swampy"
+    原因：桌面短名/角色名（Water?/Swampy/Свомпи）；不是完整标题。zh、zh-HK、zh-TW 内容也是英文 Swampy，不能凭中文键自行翻译。
+  com.disney.WMW/instance.toml: display_name.it = "Water?"
+    原因：不在 LANGS 范围内，忽略。
+  com.disney.WMW/instance.toml: display_name.ja = "Swampy"
+    原因：桌面短名/角色名（Water?/Swampy/Свомпи）；不是完整标题。zh、zh-HK、zh-TW 内容也是英文 Swampy，不能凭中文键自行翻译。
+  com.disney.WMW/instance.toml: display_name.ko = "Swampy"
+    原因：桌面短名/角色名（Water?/Swampy/Свомпи）；不是完整标题。zh、zh-HK、zh-TW 内容也是英文 Swampy，不能凭中文键自行翻译。
+  com.disney.WMW/instance.toml: display_name.ru = "Свомпи"
+    原因：桌面短名/角色名（Water?/Swampy/Свомпи）；不是完整标题。zh、zh-HK、zh-TW 内容也是英文 Swampy，不能凭中文键自行翻译。
+  com.disney.WMW/instance.toml: display_name.zh = "Swampy"
+    原因：桌面短名/角色名（Water?/Swampy/Свомпи）；不是完整标题。zh、zh-HK、zh-TW 内容也是英文 Swampy，不能凭中文键自行翻译。
+  com.disney.WMW/instance.toml: display_name.zh-HK = "Swampy"
+    原因：桌面短名/角色名（Water?/Swampy/Свомпи）；不是完整标题。zh、zh-HK、zh-TW 内容也是英文 Swampy，不能凭中文键自行翻译。
+  com.disney.WMW/instance.toml: display_name.zh-TW = "Swampy"
+    原因：桌面短名/角色名（Water?/Swampy/Свомпи）；不是完整标题。zh、zh-HK、zh-TW 内容也是英文 Swampy，不能凭中文键自行翻译。
+
+com.disney.brave_google
+  com.disney.brave_google/instance.toml: display_name = "Temple Run"
+    原因：无语言限定的默认桌面标签；为英文短名/缩写/版本标签，不是可新增的本地化完整标题。
+
+com.ea.games.meinfiltrator_gamepad
+  com.ea.games.meinfiltrator_gamepad/instance.toml: display_name = "ME Infiltrator"
+    原因：无语言限定的默认桌面标签；为英文短名/缩写/版本标签，不是可新增的本地化完整标题。
+  com.ea.games.meinfiltrator_gamepad/instance.toml: display_name.de = "ME Infiltrator"
+    原因：不在 LANGS 范围内，忽略。
+  com.ea.games.meinfiltrator_gamepad/instance.toml: display_name.es = "ME Infiltrator"
+    原因：ME Infiltrator 是 Mass Effect 的缩写桌面标签；并非完整地区标题，zh/ja/ko 内容也未本地化。
+  com.ea.games.meinfiltrator_gamepad/instance.toml: display_name.fr = "ME Infiltrator"
+    原因：ME Infiltrator 是 Mass Effect 的缩写桌面标签；并非完整地区标题，zh/ja/ko 内容也未本地化。
+  com.ea.games.meinfiltrator_gamepad/instance.toml: display_name.it = "ME Infiltrator"
+    原因：不在 LANGS 范围内，忽略。
+  com.ea.games.meinfiltrator_gamepad/instance.toml: display_name.ja = "ME Infiltrator"
+    原因：ME Infiltrator 是 Mass Effect 的缩写桌面标签；并非完整地区标题，zh/ja/ko 内容也未本地化。
+  com.ea.games.meinfiltrator_gamepad/instance.toml: display_name.ko = "ME Infiltrator"
+    原因：ME Infiltrator 是 Mass Effect 的缩写桌面标签；并非完整地区标题，zh/ja/ko 内容也未本地化。
+  com.ea.games.meinfiltrator_gamepad/instance.toml: display_name.zh = "ME Infiltrator"
+    原因：ME Infiltrator 是 Mass Effect 的缩写桌面标签；并非完整地区标题，zh/ja/ko 内容也未本地化。
+
+com.ea.games.nfs13_row
+  com.ea.games.nfs13_row/instance.toml: display_name = "NFS Most Wanted"
+    原因：无语言限定的默认桌面标签；为英文短名/缩写/版本标签，不是可新增的本地化完整标题。
+
+com.ea.spymouse_row
+  com.ea.spymouse_row/instance.toml: display_name = "SPYmouse"
+    原因：只有大小写/空格等标签排版差别，没有地区化标题；保留原英文。
+
+com.eamobile.nfshp_row_wf
+  com.eamobile.nfshp_row_wf/instance.toml: display_name = "Hot Pursuit"
+    原因：无语言限定的默认桌面标签；为英文短名/缩写/版本标签，不是可新增的本地化完整标题。
+
+com.eamobile.nfsshift_row_wf
+  com.eamobile.nfsshift_row_wf/instance.toml: display_name = "NFSShift"
+    原因：无语言限定的默认桌面标签；为英文短名/缩写/版本标签，不是可新增的本地化完整标题。
+
+com.eamobile.sims3_row_qwf
+  com.eamobile.sims3_row_qwf/instance.toml: display_name = "The Sims 3"
+    原因：与 en-US 完全相同；使用英文回退。
+  com.eamobile.sims3_row_qwf/instance.toml: display_name.de = "Die Sims 3"
+    原因：不在 LANGS 范围内，忽略。
+  com.eamobile.sims3_row_qwf/instance.toml: display_name.en = "The Sims 3"
+    原因：英文资源；en-US 已逐字迁移原站点名称，不用库资源覆盖（含大小写/空格差别）。
+  com.eamobile.sims3_row_qwf/instance.toml: display_name.it = "The Sims 3"
+    原因：不在 LANGS 范围内，忽略。
+
+com.elevenbitstudios.AnomalyKorea
+  com.elevenbitstudios.AnomalyKorea/instance.toml: display_name = "Anomaly KR"
+    原因：无语言限定的默认桌面标签；为英文短名/缩写/版本标签，不是可新增的本地化完整标题。
+
+com.elevenbitstudios.AnomalyWarzoneEarthHD
+  com.elevenbitstudios.AnomalyWarzoneEarthHD/instance.toml: display_name = "Anomaly HD"
+    原因：无语言限定的默认桌面标签；为英文短名/缩写/版本标签，不是可新增的本地化完整标题。
+
+com.g5e.islandcastaway2.full
+  com.g5e.islandcastaway2.full/instance.toml: display_name = "The Island: Castaway 2"
+    原因：与 en-US 完全相同；使用英文回退。
+
+com.g5e.islandcastawaypg.android
+  com.g5e.islandcastawaypg.android/instance.toml: display_name = "The Island"
+    原因：无语言限定的默认桌面标签；为英文短名/缩写/版本标签，不是可新增的本地化完整标题。
+
+com.g5e.lettersfull.full
+  com.g5e.lettersfull.full/instance.toml: display_name = "Letters From Nowhere"
+    原因：只有大小写/空格等标签排版差别，没有地区化标题；保留原英文。
+
+com.gameloft.android.AMAZ.GloftKRAS
+  com.gameloft.android.AMAZ.GloftKRAS/instance.toml: display_name = "The Dark Knight Rises"
+    原因：与 en-US 完全相同；使用英文回退。
+  com.gameloft.android.AMAZ.GloftKRAS/instance.toml: display_name.zh-CN = "蝙蝠侠"
+    原因：「蝙蝠侠」是角色/系列短名，未包含本作完整标题；zh-TW 还错误使用简体「侠」，不自动转繁体补写。
+  com.gameloft.android.AMAZ.GloftKRAS/instance.toml: display_name.zh-TW = "蝙蝠侠"
+    原因：「蝙蝠侠」是角色/系列短名，未包含本作完整标题；zh-TW 还错误使用简体「侠」，不自动转繁体补写。
+
+com.gameloft.android.ANMP.GloftA7HM
+  com.gameloft.android.ANMP.GloftA7HM/instance.toml: display_name = "Asphalt 7"
+    原因：与 en-US 完全相同；使用英文回退。
+
+com.gameloft.android.ANMP.GloftASHM
+  com.gameloft.android.ANMP.GloftASHM/instance.toml: display_name = "Spider-Man 2"
+    原因：无语言限定的默认桌面标签；为英文短名/缩写/版本标签，不是可新增的本地化完整标题。
+
+com.gameloft.android.ANMP.GloftD3HM
+  com.gameloft.android.ANMP.GloftD3HM/instance.toml: display_name = "Dungeon Hunter 3"
+    原因：与 en-US 完全相同；使用英文回退。
+  com.gameloft.android.ANMP.GloftD3HM/instance.toml: display_name.ja = "Dark Quest 3"
+    原因：日文标签 Dark Quest 3；搜索见媒体报道，但未取得可核验的发行商或商店原始日文来源，宁缺勿错。
+
+com.gameloft.android.ANMP.GloftD4HM
+  com.gameloft.android.ANMP.GloftD4HM/instance.toml: display_name = "Dungeon Hunter 4"
+    原因：与 en-US 完全相同；使用英文回退。
+  com.gameloft.android.ANMP.GloftD4HM/instance.toml: display_name.ar = "Dungeon Hunter 4"
+    原因：不在 LANGS 范围内，忽略。
+  com.gameloft.android.ANMP.GloftD4HM/instance.toml: display_name.br = "Dungeon Hunter 4"
+    原因：内容为英文 Dungeon Hunter 4，与 en-US 完全相同；不能凭 br 断定巴西葡语，无须重复填写。
+  com.gameloft.android.ANMP.GloftD4HM/instance.toml: display_name.cn = "Dungeon Hunter 4"
+    原因：键名 cn 与内容不符，内容是英文 Dungeon Hunter 4，且与 en-US 完全相同；不推断中文。
+  com.gameloft.android.ANMP.GloftD4HM/instance.toml: display_name.de = "Dungeon Hunter 4"
+    原因：不在 LANGS 范围内，忽略。
+  com.gameloft.android.ANMP.GloftD4HM/instance.toml: display_name.es = "Dungeon Hunter 4"
+    原因：与 en-US 完全相同；使用英文回退。
+  com.gameloft.android.ANMP.GloftD4HM/instance.toml: display_name.fr = "Dungeon Hunter 4"
+    原因：与 en-US 完全相同；使用英文回退。
+  com.gameloft.android.ANMP.GloftD4HM/instance.toml: display_name.in = "Dungeon Hunter 4"
+    原因：不在 LANGS 范围内，忽略。
+  com.gameloft.android.ANMP.GloftD4HM/instance.toml: display_name.it = "Dungeon Hunter 4"
+    原因：不在 LANGS 范围内，忽略。
+  com.gameloft.android.ANMP.GloftD4HM/instance.toml: display_name.ja = "Dark Quest 4"
+    原因：日文标签 Dark Quest 4；搜索存在同名其他厂商作品，未取得可核验的 Gameloft 原始日文来源，宁缺勿错。
+  com.gameloft.android.ANMP.GloftD4HM/instance.toml: display_name.pt = "Dungeon Hunter 4"
+    原因：与 en-US 完全相同；使用英文回退。
+  com.gameloft.android.ANMP.GloftD4HM/instance.toml: display_name.ru = "Dungeon Hunter 4"
+    原因：与 en-US 完全相同；使用英文回退。
+  com.gameloft.android.ANMP.GloftD4HM/instance.toml: display_name.th = "Dungeon Hunter 4"
+    原因：不在 LANGS 范围内，忽略。
+  com.gameloft.android.ANMP.GloftD4HM/instance.toml: display_name.tr = "Dungeon Hunter 4"
+    原因：不在 LANGS 范围内，忽略。
+
+com.gameloft.android.ANMP.GloftG4HM
+  com.gameloft.android.ANMP.GloftG4HM/instance.toml: display_name = "Gangstar Rio"
+    原因：无语言限定的默认桌面标签；为英文短名/缩写/版本标签，不是可新增的本地化完整标题。
+
+com.gameloft.android.ANMP.GloftGTHY
+  com.gameloft.android.ANMP.GloftGTHY/instance.toml: display_name = "GTR Hyundai"
+    原因：无语言限定的默认桌面标签；为英文短名/缩写/版本标签，不是可新增的本地化完整标题。
+
+com.gameloft.android.ANMP.GloftM4HM
+  com.gameloft.android.ANMP.GloftM4HM/instance.toml: display_name = "MC4"
+    原因：无语言限定的默认桌面标签；为英文短名/缩写/版本标签，不是可新增的本地化完整标题。
+
+com.gameloft.android.GAND.GloftAMHP
+  com.gameloft.android.GAND.GloftAMHP/instance.toml: display_name = "Spider-Man"
+    原因：无语言限定的默认桌面标签；为英文短名/缩写/版本标签，不是可新增的本地化完整标题。
+  com.gameloft.android.GAND.GloftAMHP/instance.toml: display_name.ja = "Spider-Man"
+    原因：Spider-Man 是去掉 The Amazing 的短名；ja 标签也是英文，不能据此填完整官方日文名。
+
+com.gameloft.android.GAND.GloftD2SS
+  com.gameloft.android.GAND.GloftD2SS/instance.toml: display_name = "Dungeon Hunter 2 HD"
+    原因：无语言限定的默认桌面标签；为英文短名/缩写/版本标签，不是可新增的本地化完整标题。
+  com.gameloft.android.GAND.GloftD2SS/instance.toml: display_name.ja = "Dark Quest2 HD"
+    原因：日文标签 Dark Quest2 HD；未确认这个拼写/HD 版本对应的完整官方日文标题，不据标签改写。
+
+com.gameloft.android.GAND.GloftHAWX.hawx
+  com.gameloft.android.GAND.GloftHAWX.hawx/instance.toml: display_name = "Hawx HD"
+    原因：无语言限定的默认桌面标签；为英文短名/缩写/版本标签，不是可新增的本地化完整标题。
+
+com.gameloft.android.GAND.GloftM3HP
+  com.gameloft.android.GAND.GloftM3HP/instance.toml: display_name = "MC3"
+    原因：无语言限定的默认桌面标签；为英文短名/缩写/版本标签，不是可新增的本地化完整标题。
+
+com.gameloft.android.GAND.GloftM3SS
+  com.gameloft.android.GAND.GloftM3SS/instance.toml: display_name = "MC3"
+    原因：无语言限定的默认桌面标签；为英文短名/缩写/版本标签，不是可新增的本地化完整标题。
+
+com.gameloft.android.GAND.GloftN3SS
+  com.gameloft.android.GAND.GloftN3SS/instance.toml: display_name = "N.O.V.A. 3"
+    原因：与 en-US 完全相同；使用英文回退。
+
+com.gamevil.zenonia4.global
+  com.gamevil.zenonia4.global/instance.toml: display_name = "ZENONIA4"
+    原因：只有大小写/空格等标签排版差别，没有地区化标题；保留原英文。
+  com.gamevil.zenonia4.global/instance.toml: display_name.de = "ZENONIA4"
+    原因：不在 LANGS 范围内，忽略。
+  com.gamevil.zenonia4.global/instance.toml: display_name.fr = "ZENONIA4"
+    原因：只有大小写/空格等标签排版差别，没有地区化标题；保留原英文。
+
+com.gamevil.zenonia5.global
+  com.gamevil.zenonia5.global/instance.toml: display_name = "ZENONIA5"
+    原因：只有大小写/空格等标签排版差别，没有地区化标题；保留原英文。
+  com.gamevil.zenonia5.global/instance.toml: display_name.en = "ZENONIA5"
+    原因：英文资源；en-US 已逐字迁移原站点名称，不用库资源覆盖（含大小写/空格差别）。
+
+com.imangi.templerun
+  com.imangi.templerun/instance.toml: display_name = "Temple Run"
+    原因：与 en-US 完全相同；使用英文回退。
+
+com.khg.doorkickers
+  com.khg.doorkickers/instance.toml: display_name = "Door Kickers"
+    原因：与 en-US 完全相同；使用英文回退。
+
+com.madfingergames.deadtrigger2
+  com.madfingergames.deadtrigger2/instance.toml: display_name = "Dead Trigger 2"
+    原因：与 en-US 完全相同；使用英文回退。
+
+com.madfingergames.monzo.allinone
+  com.madfingergames.monzo.allinone/instance.toml: display_name = "Monzo All In One"
+    原因：无语言限定的默认桌面标签；为英文短名/缩写/版本标签，不是可新增的本地化完整标题。
+
+com.madfingergames.shadowgun
+  com.madfingergames.shadowgun/instance.toml: display_name = "SHADOWGUN"
+    原因：只有大小写/空格等标签排版差别，没有地区化标题；保留原英文。
+
+com.microids.redjohnsonchroniclesGP
+  com.microids.redjohnsonchroniclesGP/instance.toml: display_name = "瑞德强森侦探档案"
+    原因：无语言限定的「瑞德强森侦探档案」；无法确认是发行商正式中文标题。
+
+com.namcobandaigames.ridgeracerss
+  com.namcobandaigames.ridgeracerss/instance.toml: display_name = "Ridge Racer Slipstream"
+    原因：与 en-US 完全相同；使用英文回退。
+
+com.osao.chronology
+  com.osao.chronology/instance.toml: display_name = "Chronology"
+    原因：与 en-US 完全相同；使用英文回退。
+  com.osao.chronology/instance.toml: display_name.de = "Chronology"
+    原因：不在 LANGS 范围内，忽略。
+  com.osao.chronology/instance.toml: display_name.en = "Chronology"
+    原因：英文资源；en-US 已逐字迁移原站点名称，不用库资源覆盖（含大小写/空格差别）。
+  com.osao.chronology/instance.toml: display_name.es = "Chronology"
+    原因：与 en-US 完全相同；使用英文回退。
+  com.osao.chronology/instance.toml: display_name.fr = "Chronology"
+    原因：与 en-US 完全相同；使用英文回退。
+  com.osao.chronology/instance.toml: display_name.it = "Chronology"
+    原因：不在 LANGS 范围内，忽略。
+  com.osao.chronology/instance.toml: display_name.pt = "Chronology"
+    原因：与 en-US 完全相同；使用英文回退。
+
+com.pastagames.ro1mobile
+  com.pastagames.ro1mobile/instance.toml: display_name = "Rayman Jungle Run"
+    原因：与 en-US 完全相同；使用英文回退。
+  com.pastagames.ro1mobile/instance.toml: display_name.zh = "Rayman Jungle Run"
+    原因：与 en-US 完全相同；使用英文回退。
+
+com.playdead.limbo.full
+  com.playdead.limbo.full/instance.toml: display_name = "LIMBO"
+    原因：只有大小写/空格等标签排版差别，没有地区化标题；保留原英文。
+
+com.rockstargames.gtavc
+  com.rockstargames.gtavc/instance.toml: display_name = "罪恶都市"
+    原因：无语言限定的「罪恶都市」；短名且无法确认发行商正式使用的完整中文标题。
+
+com.rovio.BadPiggiesHD
+  com.rovio.BadPiggiesHD/instance.toml: display_name = "Bad Piggies"
+    原因：无语言限定的默认桌面标签；为英文短名/缩写/版本标签，不是可新增的本地化完整标题。
+  com.rovio.BadPiggiesHD/instance.toml: display_name.zh-CN = "捣蛋猪"
+    原因：捣蛋猪 是系列名称，库标签没有 HD；未取得此 HD 版本完整官方中文标题的依据，不自行加 HD。
+
+com.sega.sonicdash
+  com.sega.sonicdash/instance.toml: display_name = "SonicDash"
+    原因：只有大小写/空格等标签排版差别，没有地区化标题；保留原英文。
+
+com.telltalegames.fables100
+  com.telltalegames.fables100/instance.toml: display_name = "TWAU"
+    原因：无语言限定的默认桌面标签；为英文短名/缩写/版本标签，不是可新增的本地化完整标题。
+
+com.ubisoft.assassin.pirates
+  com.ubisoft.assassin.pirates/instance.toml: display_name = "Pirates"
+    原因：无语言限定的默认桌面标签；为英文短名/缩写/版本标签，不是可新增的本地化完整标题。
+
+com.ubisoft.princeofpersia.shadowandflame.ggp
+  com.ubisoft.princeofpersia.shadowandflame.ggp/instance.toml: display_name = "POP SnF"
+    原因：无语言限定的默认桌面标签；为英文短名/缩写/版本标签，不是可新增的本地化完整标题。
+
+com.ubisoft.rayman.fiestarun
+  com.ubisoft.rayman.fiestarun/instance.toml: display_name = "Rayman Fiesta Run"
+    原因：与 en-US 完全相同；使用英文回退。
+  com.ubisoft.rayman.fiestarun/instance.toml: display_name.zh = "Rayman Fiesta Run"
+    原因：与 en-US 完全相同；使用英文回退。
+
+com.vividgames.godfire
+  com.vividgames.godfire/instance.toml: display_name = "Godfire"
+    原因：无语言限定的默认桌面标签；为英文短名/缩写/版本标签，不是可新增的本地化完整标题。
+  com.vividgames.godfire/instance.toml: display_name.ja = "ゴッドファイア"
+    原因：Godfire/ゴッドファイア/신의 불/上帝之火 均未明确提供 Rise of Prometheus 对应的完整地区标题；无法可靠确认完整官方名，未自行补译副标题。
+  com.vividgames.godfire/instance.toml: display_name.ko = "신의 불"
+    原因：Godfire/ゴッドファイア/신의 불/上帝之火 均未明确提供 Rise of Prometheus 对应的完整地区标题；无法可靠确认完整官方名，未自行补译副标题。
+  com.vividgames.godfire/instance.toml: display_name.zh = "上帝之火"
+    原因：Godfire/ゴッドファイア/신의 불/上帝之火 均未明确提供 Rise of Prometheus 对应的完整地区标题；无法可靠确认完整官方名，未自行补译副标题。
+  com.vividgames.godfire/instance.toml: display_name.zh-CN = "上帝之火"
+    原因：Godfire/ゴッドファイア/신의 불/上帝之火 均未明确提供 Rise of Prometheus 对应的完整地区标题；无法可靠确认完整官方名，未自行补译副标题。
+
+org.ubisoft.premium.POPClassic
+  org.ubisoft.premium.POPClassic/instance.toml: display_name = "POPClassic"
+    原因：无语言限定的默认桌面标签；为英文短名/缩写/版本标签，不是可新增的本地化完整标题。
+
+3. 构建与数据验证
+
+$ python3 tools/build.py
+wrote site/compat/index.html (78741 bytes)
+$ python3 tools/build.py --check
+up to date
+$ git diff --check
+退出码 0，无输出。
+
+missing name.en-US: exit 1
+error: entry #1 (org.ogplay.sweetshop): name must map en-US (required) and other languages from zh-CN, zh-TW, en-US, ja-JP, ko-KR, ru-RU, es-ES, pt-BR, fr-FR to non-empty text
+unknown name.de-DE: exit 1
+error: entry #1 (org.ogplay.sweetshop): name must map en-US (required) and other languages from zh-CN, zh-TW, en-US, ja-JP, ko-KR, ru-RU, es-ES, pt-BR, fr-FR to non-empty text
+string name: exit 1
+error: entry #1 (org.ogplay.sweetshop): name must map en-US (required) and other languages from zh-CN, zh-TW, en-US, ja-JP, ko-KR, ru-RU, es-ES, pt-BR, fr-FR to non-empty text
+empty name.en-US: exit 1
+error: entry #1 (org.ogplay.sweetshop): name must map en-US (required) and other languages from zh-CN, zh-TW, en-US, ja-JP, ko-KR, ru-RU, es-ES, pt-BR, fr-FR to non-empty text
+non-string name: exit 1
+error: entry #1 (org.ogplay.sweetshop): name must map en-US (required) and other languages from zh-CN, zh-TW, en-US, ja-JP, ko-KR, ru-RU, es-ES, pt-BR, fr-FR to non-empty text
+empty localized name: exit 1
+error: entry #1 (org.ogplay.sweetshop): name must map en-US (required) and other languages from zh-CN, zh-TW, en-US, ja-JP, ko-KR, ru-RU, es-ES, pt-BR, fr-FR to non-empty text
+74 original English names and all non-name entry fields: unchanged
+
+额外静态 HTML 校验：74 个 strong 均为原英文名；每条 data-s 等于所有语言名、包名、公司合并后 casefold 的结果；JSON 仅包含已填写语言名；缺图测试条目 .ph 使用英文 E，未使用日文首字。
+
+4. 浏览器检查
+
+通过 python3 -m http.server -d site 8765 启动，访问 http://localhost:8765/compat/。
+8000 端口已被现有服务占用，因此使用 8765；未停止已有服务。
+通过语言下拉框依次选择九种语言，并分别点击 none/company/category，共 27 组。
+每组检查 74 条名称与当前语言/英文回退一致；使用 Intl.Collator(当前语言) 检查列表或各组内相邻名称顺序；27 组均无错误。
+语言 → 本地化显示数 / 英文回退数（每种分组均相同）：
+zh-CN → 11 / 63
+zh-TW → 5 / 69
+ja-JP → 4 / 70
+ko-KR → 6 / 68
+ru-RU → 3 / 71
+es-ES → 2 / 72
+pt-BR → 0 / 74
+fr-FR → 2 / 72
+en-US → 74 个原始英文名称。
+
+跨语言搜索（实际可见结果）：
+en-US + 纪念碑谷 → Monument Valley
+zh-CN + MONUMENT VALLEY → 纪念碑谷
+en-US + イノティア戦記4 → Inotia 4
+zh-CN + com.ustwo.monumentvalley → 纪念碑谷
+en-US + ustwo → Monument Valley
+控制台 error/warn：[]（没有错误或警告）。

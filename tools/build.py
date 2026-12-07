@@ -34,7 +34,7 @@ LANGS = ("zh-CN", "zh-TW", "en-US", "ja-JP", "ko-KR", "ru-RU", "es-ES", "pt-BR",
 # Each language in its own name, so a reader finds theirs whatever the page is showing.
 LANG_NAMES = ("简体中文", "繁體中文", "English", "日本語", "한국어", "Русский", "Español",
               "Português (Brasil)", "Français")
-DEFAULT_LANG = "en-US"  # the static page text, and the fallback for missing notes
+DEFAULT_LANG = "en-US"  # the static page text, and the fallback for missing names/notes
 EN = LANGS.index(DEFAULT_LANG)
 NBSP = " "  # French puts one before ; and :
 
@@ -209,7 +209,7 @@ def load() -> dict:
                "resolution", "notes"}
     for i, e in enumerate(data.get("entry", [])):
         where = f"entry #{i + 1} ({e.get('package', '?')})"
-        for key in ("package", "name", "kind", "company", "category", "version"):
+        for key in ("package", "kind", "company", "category", "version"):
             if not isinstance(e.get(key), str) or not e[key].strip():
                 errors.append(f"{where}: '{key}' is required")
         for key in set(e) - allowed:
@@ -236,6 +236,12 @@ def load() -> dict:
             errors.append(f"{where}: store must be one of {', '.join(STORES)}")
         if "resolution" in e and not RESOLUTION_RE.match(str(e["resolution"])):
             errors.append(f"{where}: resolution must look like 800x480")
+        names = e.get("name")
+        if (not isinstance(names, dict) or DEFAULT_LANG not in names
+                or set(names) - set(LANGS)
+                or not all(isinstance(v, str) and v.strip() for v in names.values())):
+            errors.append(f"{where}: name must map {DEFAULT_LANG} (required) and other "
+                          f"languages from {', '.join(LANGS)} to non-empty text")
         notes = e.get("notes")
         if notes is not None and (
                 not isinstance(notes, dict) or DEFAULT_LANG not in notes or set(notes) - set(LANGS)
@@ -244,7 +250,7 @@ def load() -> dict:
                           f"languages from {', '.join(LANGS)} to text")
     if errors:
         fail(errors)
-    data["entry"] = sorted(data.get("entry", []), key=lambda e: e["name"].casefold())
+    data["entry"] = sorted(data.get("entry", []), key=lambda e: e["name"][DEFAULT_LANG].casefold())
     return data
 
 
@@ -254,13 +260,14 @@ def esc(text: str) -> str:
 
 def render_row(e: dict) -> str:
     package = e["package"]
+    name = e["name"][DEFAULT_LANG]
     icon = ICONS / f"{package}.webp"
     if icon.is_file():
         icon_html = (f'<img src="icons/{esc(package)}.webp" width="48" height="48" alt="" '
                      'loading="lazy" decoding="async">')
     else:
-        icon_html = f'<span class="ph">{esc(e["name"][:1].upper())}</span>'
-    search = " ".join((e["name"], package, e["company"])).casefold()
+        icon_html = f'<span class="ph">{esc(name[:1].upper())}</span>'
+    search = " ".join((*e["name"].values(), package, e["company"])).casefold()
     notes = []
     if "store" in e:
         notes.append(f'<span class="tag" data-t="s.{e["store"]}">{esc(STORES[e["store"]][EN])}</span>')
@@ -275,7 +282,7 @@ def render_row(e: dict) -> str:
         f'<tr data-kind="{e["kind"]}" data-company="{esc(e["company"])}" '
         f'data-cat="{e["category"]}" data-s="{esc(search)}">'
         f'<td class="ic">{icon_html}</td>'
-        f'<td class="nm"><strong>{esc(e["name"])}</strong>'
+        f'<td class="nm"><strong data-t="m.{esc(package)}">{esc(name)}</strong>'
         f'<code>{esc(package).replace(".", ".<wbr>")}</code></td>'
         f'<td class="co">{esc(e["company"])}</td>'
         f'<td class="ca" data-t="c.{e["category"]}">{CATEGORIES[e["category"]][1][EN]}</td>'
@@ -287,13 +294,15 @@ def render_row(e: dict) -> str:
 
 def render(data: dict) -> str:
     entries = data["entry"]
-    # Missing note translations are left out; the page falls back to DEFAULT_LANG.
+    # Missing name/note translations are left out; the page falls back to DEFAULT_LANG.
     strings: dict[str, dict[str, str]] = {lang: {} for lang in LANGS}
     for i, lang in enumerate(LANGS):
         strings[lang].update({key: row[i] for key, row in UI.items()})
         strings[lang].update({f"c.{key}": names[i] for key, (_, names) in CATEGORIES.items()})
         strings[lang].update({f"s.{key}": row[i] for key, row in STORES.items()})
         for e in entries:
+            if lang in e["name"]:
+                strings[lang][f"m.{e['package']}"] = e["name"][lang]
             if lang in e.get("notes", {}):
                 strings[lang][f"n.{e['package']}"] = e["notes"][lang]
     languages = "".join(f'<option value="{lang}" lang="{lang}">{esc(name)}</option>'

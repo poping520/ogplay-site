@@ -37,8 +37,16 @@ Requires Python 3.11+.
 
 The page is offered in the nine languages OGPlay supports (`LANGS` in `tools/build.py`)
 and follows the browser language the way OGPlay follows the system one. A new UI string
-needs a translation for every language; entry notes need `notes.en-US`, and missing
-languages fall back to it.
+needs a translation for every language. Entry names use `name.<lang> = "..."`:
+`name.en-US` is required; other languages from `LANGS` are optional and fall back to
+English. Use only official regional titles, and omit translations identical to English.
+Entry notes use `notes.<lang> = "..."`: `notes.en-US` is required once any note is given;
+other languages from `LANGS` are optional and fall back to English. All name and note
+values must be non-empty strings.
+
+The static page uses English names. With JavaScript, names follow the selected
+language and sort by the displayed name, including within company/category groups.
+Search matches every supplied name, the package and company in any page language.
 
 Preview locally with `python3 -m http.server -d site`, then open http://localhost:8000/compat/.
 

@@ -139,6 +139,9 @@ tr[data-kind] td{padding:0;border:0;min-width:0}
   }
 
   function render() {
+    const collator = new Intl.Collator(st.lang);
+    rows.sort((a, b) => collator.compare(t(a.querySelector(".nm strong").dataset.t),
+      t(b.querySelector(".nm strong").dataset.t)));
     const needle = q.value.trim().toLowerCase();
     const shown = rows.filter((r) => (st.kind === "all" || r.dataset.kind === st.kind) &&
       (!needle || r.dataset.s.includes(needle)));

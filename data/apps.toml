@@ -3,7 +3,9 @@
 #
 # [[entry]] fields:
 #   package     Android package name (also the icon file name)       required
-#   name        Display name                                         required
+#   name.<lang> Display name, e.g. name.en-US = "..."                 required
+#               en-US is required; languages are LANGS in tools/build.py,
+#               missing ones fall back to en-US
 #   kind        game | app                                           required
 #   company     Developer / publisher                                required
 #   category    Game genre or app category (see CATEGORIES)          required
@@ -14,12 +16,15 @@
 #   notes.<lang> Note in one language, e.g. notes.en-US = "..."      optional
 #               en-US is required once any note is given; languages are
 #               LANGS in tools/build.py, missing ones fall back to en-US
+#   All name/notes values must be non-empty strings. Use official regional
+#   titles for names; omit localized names identical to name.en-US.
 
 updated = "2026-12-07"
 
 [[entry]]
 package = "org.ogplay.sweetshop"
-name = "OGPlay Sweet Shop"
+name.en-US = "OGPlay Sweet Shop"
+name.zh-CN = "OGPlay 糖果铺"
 kind = "game"
 company = "OGPlay"
 category = "casual"
@@ -37,7 +42,8 @@ notes.fr-FR = "Jeu de démonstration d'OGPlay"
 
 [[entry]]
 package = "com.rovio.angrybirds"
-name = "Angry Birds"
+name.en-US = "Angry Birds"
+name.ja-JP = "アングリーバード"
 kind = "game"
 company = "Rovio"
 category = "puzzle"
@@ -46,7 +52,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.gameloft.android.GAND.GloftAPHP"
-name = "Asphalt 6"
+name.en-US = "Asphalt 6"
 kind = "game"
 company = "Gameloft"
 category = "racing"
@@ -55,7 +61,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.gameloft.android.GAND.GloftAsphalt5.asphalt5"
-name = "Asphalt 5"
+name.en-US = "Asphalt 5"
 kind = "game"
 company = "Gameloft"
 category = "racing"
@@ -74,7 +80,7 @@ notes.fr-FR = "Version Samsung"
 
 [[entry]]
 package = "com.madfingergames.deadtrigger.mi"
-name = "Dead Trigger"
+name.en-US = "Dead Trigger"
 kind = "game"
 company = "MADFINGER Games"
 category = "shooter"
@@ -83,7 +89,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.gameloft.android.GAND.GloftDUNQ.DungeonHunter"
-name = "Dungeon Hunter"
+name.en-US = "Dungeon Hunter"
 kind = "game"
 company = "Gameloft"
 category = "rpg"
@@ -102,7 +108,7 @@ notes.fr-FR = "Version pour tablette Samsung P1000"
 
 [[entry]]
 package = "com.bitmonster.lili"
-name = "Lili"
+name.en-US = "Lili"
 kind = "game"
 company = "BitMonster"
 category = "adventure"
@@ -112,7 +118,9 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.ustwo.monumentvalley"
-name = "Monument Valley"
+name.en-US = "Monument Valley"
+name.zh-CN = "纪念碑谷"
+name.zh-TW = "紀念碑谷"
 kind = "game"
 company = "ustwo"
 category = "puzzle"
@@ -121,7 +129,11 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.popcap.pvz_row"
-name = "Plants vs. Zombies"
+name.en-US = "Plants vs. Zombies"
+name.zh-CN = "植物大战僵尸"
+name.zh-TW = "植物大戰僵屍"
+name.es-ES = "Plantas contra Zombis"
+name.fr-FR = "Plantes contre Zombies"
 kind = "game"
 company = "PopCap Games / EA"
 category = "strategy"
@@ -131,7 +143,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.amazon.games.Tales"
-name = "Tales"
+name.en-US = "Tales"
 kind = "game"
 company = "Amazon Games"
 category = "adventure"
@@ -142,7 +154,9 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.g5e.islandcastaway.full"
-name = "The Island: Castaway"
+name.en-US = "The Island: Castaway"
+name.zh-CN = "孤岛余生"
+name.ru-RU = "Остров: Затерянные в океане"
 kind = "game"
 company = "G5 Entertainment"
 category = "simulation"
@@ -151,7 +165,8 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.gameloft.android.ANMP.GloftWBHM"
-name = "Wild Blood"
+name.en-US = "Wild Blood"
+name.zh-CN = "狂野之血"
 kind = "game"
 company = "Gameloft"
 category = "action"
@@ -160,7 +175,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.rockstar.gta3"
-name = "GTA III"
+name.en-US = "GTA III"
 kind = "game"
 company = "Rockstar Games"
 category = "action"
@@ -169,7 +184,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.rockstargames.gtasa"
-name = "Grand Theft Auto: San Andreas"
+name.en-US = "Grand Theft Auto: San Andreas"
 kind = "game"
 company = "Rockstar Games"
 category = "action"
@@ -178,7 +193,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.KickBack.LostEchoAdventure"
-name = "Lost Echo"
+name.en-US = "Lost Echo"
 kind = "game"
 company = "KickBack"
 category = "adventure"
@@ -187,7 +202,8 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.Phosphor.Horn.Paid"
-name = "Horn"
+name.en-US = "Horn"
+name.zh-CN = "号角"
 kind = "game"
 company = "Phosphor Games"
 category = "adventure"
@@ -196,7 +212,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.activision.callofduty.striketeam"
-name = "Call of Duty: Strike Team"
+name.en-US = "Call of Duty: Strike Team"
 kind = "game"
 company = "Activision"
 category = "shooter"
@@ -205,7 +221,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.amazon.games.lostwithin"
-name = "Lost Within"
+name.en-US = "Lost Within"
 kind = "game"
 company = "Amazon Games"
 category = "adventure"
@@ -215,7 +231,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.amazon.games.tilmorningslight"
-name = "Til Morning's Light"
+name.en-US = "Til Morning's Light"
 kind = "game"
 company = "Amazon Games"
 category = "adventure"
@@ -225,7 +241,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.bossastudios.ss13touch"
-name = "Surgeon Simulator"
+name.en-US = "Surgeon Simulator"
 kind = "game"
 company = "Bossa Studios"
 category = "simulation"
@@ -234,7 +250,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.com2us.inotia3.normal.freefull.google.global.android.common"
-name = "Inotia 3: Children of Carnia"
+name.en-US = "Inotia 3: Children of Carnia"
 kind = "game"
 company = "Com2uS"
 category = "rpg"
@@ -243,7 +259,11 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.com2us.inotia4.normal.freefull.google.global.android.common"
-name = "Inotia 4"
+name.en-US = "Inotia 4"
+name.zh-CN = "艾诺迪亚4"
+name.zh-TW = "艾諾迪亞4"
+name.ja-JP = "イノティア戦記4"
+name.ko-KR = "이노티아4"
 kind = "game"
 company = "Com2uS"
 category = "rpg"
@@ -252,7 +272,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.crescentmoongames.aralon"
-name = "Aralon: Sword and Shadow"
+name.en-US = "Aralon: Sword and Shadow"
 kind = "game"
 company = "Crescent Moon Games"
 category = "rpg"
@@ -261,7 +281,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.crescentmoongames.ravensword2"
-name = "Ravensword: Shadowlands"
+name.en-US = "Ravensword: Shadowlands"
 kind = "game"
 company = "Crescent Moon Games"
 category = "rpg"
@@ -270,7 +290,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.disney.TempleRunOz.goo"
-name = "Temple Run: Oz"
+name.en-US = "Temple Run: Oz"
 kind = "game"
 company = "Disney"
 category = "action"
@@ -279,7 +299,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.disney.WMP"
-name = "Where's My Perry?"
+name.en-US = "Where's My Perry?"
 kind = "game"
 company = "Disney"
 category = "puzzle"
@@ -288,7 +308,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.disney.WMW"
-name = "Where's My Water?"
+name.en-US = "Where's My Water?"
 kind = "game"
 company = "Disney"
 category = "puzzle"
@@ -297,7 +317,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.disney.brave_google"
-name = "Temple Run: Brave"
+name.en-US = "Temple Run: Brave"
 kind = "game"
 company = "Disney"
 category = "action"
@@ -306,7 +326,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.ea.games.meinfiltrator_gamepad"
-name = "Mass Effect: Infiltrator"
+name.en-US = "Mass Effect: Infiltrator"
 kind = "game"
 company = "EA"
 category = "shooter"
@@ -324,7 +344,7 @@ notes.fr-FR = "Édition manette"
 
 [[entry]]
 package = "com.ea.games.nfs13_row"
-name = "Need for Speed: Most Wanted"
+name.en-US = "Need for Speed: Most Wanted"
 kind = "game"
 company = "EA"
 category = "racing"
@@ -333,7 +353,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.ea.spymouse_row"
-name = "SPY mouse"
+name.en-US = "SPY mouse"
 kind = "game"
 company = "EA"
 category = "puzzle"
@@ -342,7 +362,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.eamobile.nfshp_row_wf"
-name = "Need for Speed: Hot Pursuit"
+name.en-US = "Need for Speed: Hot Pursuit"
 kind = "game"
 company = "EA"
 category = "racing"
@@ -351,7 +371,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.eamobile.nfsshift_row_wf"
-name = "Need for Speed: Shift"
+name.en-US = "Need for Speed: Shift"
 kind = "game"
 company = "EA"
 category = "racing"
@@ -360,7 +380,9 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.eamobile.sims3_row_qwf"
-name = "The Sims 3"
+name.en-US = "The Sims 3"
+name.es-ES = "Los Sims 3"
+name.fr-FR = "Les Sims 3"
 kind = "game"
 company = "EA"
 category = "simulation"
@@ -369,7 +391,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.elevenbitstudios.AnomalyKorea"
-name = "Anomaly Korea"
+name.en-US = "Anomaly Korea"
 kind = "game"
 company = "11 bit studios"
 category = "strategy"
@@ -378,7 +400,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.elevenbitstudios.AnomalyWarzoneEarthHD"
-name = "Anomaly Warzone Earth HD"
+name.en-US = "Anomaly Warzone Earth HD"
 kind = "game"
 company = "11 bit studios"
 category = "strategy"
@@ -387,7 +409,8 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.g5e.islandcastaway2.full"
-name = "The Island: Castaway 2"
+name.en-US = "The Island: Castaway 2"
+name.ru-RU = "Остров: Затерянные в океане 2"
 kind = "game"
 company = "G5 Entertainment"
 category = "simulation"
@@ -396,7 +419,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.g5e.islandcastawaypg.android"
-name = "The Island Castaway: Lost World"
+name.en-US = "The Island Castaway: Lost World"
 kind = "game"
 company = "G5 Entertainment"
 category = "simulation"
@@ -405,7 +428,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.g5e.lettersfull.full"
-name = "Letters from Nowhere"
+name.en-US = "Letters from Nowhere"
 kind = "game"
 company = "G5 Entertainment"
 category = "adventure"
@@ -414,7 +437,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.gameloft.android.AMAZ.GloftKRAS"
-name = "The Dark Knight Rises"
+name.en-US = "The Dark Knight Rises"
 kind = "game"
 company = "Gameloft"
 category = "action"
@@ -424,7 +447,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.gameloft.android.ANMP.GloftA7HM"
-name = "Asphalt 7"
+name.en-US = "Asphalt 7"
 kind = "game"
 company = "Gameloft"
 category = "racing"
@@ -433,7 +456,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.gameloft.android.ANMP.GloftASHM"
-name = "The Amazing Spider-Man 2"
+name.en-US = "The Amazing Spider-Man 2"
 kind = "game"
 company = "Gameloft"
 category = "action"
@@ -442,7 +465,8 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.gameloft.android.ANMP.GloftD3HM"
-name = "Dungeon Hunter 3"
+name.en-US = "Dungeon Hunter 3"
+name.ko-KR = "던전 헌터 3"
 kind = "game"
 company = "Gameloft"
 category = "rpg"
@@ -451,7 +475,9 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.gameloft.android.ANMP.GloftD4HM"
-name = "Dungeon Hunter 4"
+name.en-US = "Dungeon Hunter 4"
+name.zh-CN = "地牢猎手4"
+name.ko-KR = "던전 헌터 4"
 kind = "game"
 company = "Gameloft"
 category = "rpg"
@@ -460,7 +486,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.gameloft.android.ANMP.GloftG4HM"
-name = "Gangstar Rio: City of Saints"
+name.en-US = "Gangstar Rio: City of Saints"
 kind = "game"
 company = "Gameloft"
 category = "action"
@@ -469,7 +495,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.gameloft.android.ANMP.GloftGTHY"
-name = "GT Racing: Hyundai Edition"
+name.en-US = "GT Racing: Hyundai Edition"
 kind = "game"
 company = "Gameloft"
 category = "racing"
@@ -478,7 +504,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.gameloft.android.ANMP.GloftM4HM"
-name = "Modern Combat 4: Zero Hour"
+name.en-US = "Modern Combat 4: Zero Hour"
 kind = "game"
 company = "Gameloft"
 category = "shooter"
@@ -487,7 +513,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.gameloft.android.GAND.GloftAMHP"
-name = "The Amazing Spider-Man"
+name.en-US = "The Amazing Spider-Man"
 kind = "game"
 company = "Gameloft"
 category = "action"
@@ -496,7 +522,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.gameloft.android.GAND.GloftD2SS"
-name = "Dungeon Hunter 2"
+name.en-US = "Dungeon Hunter 2"
 kind = "game"
 company = "Gameloft"
 category = "rpg"
@@ -506,7 +532,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.gameloft.android.GAND.GloftHAWX.hawx"
-name = "Tom Clancy's H.A.W.X."
+name.en-US = "Tom Clancy's H.A.W.X."
 kind = "game"
 company = "Gameloft"
 category = "simulation"
@@ -515,7 +541,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.gameloft.android.GAND.GloftM3HP"
-name = "Modern Combat 3: Fallen Nation"
+name.en-US = "Modern Combat 3: Fallen Nation"
 kind = "game"
 company = "Gameloft"
 category = "shooter"
@@ -524,7 +550,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.gameloft.android.GAND.GloftM3SS"
-name = "Modern Combat 3: Fallen Nation"
+name.en-US = "Modern Combat 3: Fallen Nation"
 kind = "game"
 company = "Gameloft"
 category = "shooter"
@@ -534,7 +560,8 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.gameloft.android.GAND.GloftN3SS"
-name = "N.O.V.A. 3"
+name.en-US = "N.O.V.A. 3"
+name.ko-KR = "노바3"
 kind = "game"
 company = "Gameloft"
 category = "shooter"
@@ -544,7 +571,11 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.gamevil.zenonia4.global"
-name = "Zenonia 4"
+name.en-US = "Zenonia 4"
+name.zh-CN = "泽诺尼亚4"
+name.zh-TW = "澤諾尼亞4"
+name.ja-JP = "ゼノニア4"
+name.ko-KR = "제노니아4"
 kind = "game"
 company = "GAMEVIL"
 category = "rpg"
@@ -553,7 +584,11 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.gamevil.zenonia5.global"
-name = "Zenonia 5"
+name.en-US = "Zenonia 5"
+name.zh-CN = "泽诺尼亚5"
+name.zh-TW = "澤諾尼亞5"
+name.ja-JP = "ゼノニア5"
+name.ko-KR = "제노니아5"
 kind = "game"
 company = "GAMEVIL"
 category = "rpg"
@@ -562,7 +597,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.imangi.templerun"
-name = "Temple Run"
+name.en-US = "Temple Run"
 kind = "game"
 company = "Imangi Studios"
 category = "action"
@@ -571,7 +606,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.khg.doorkickers"
-name = "Door Kickers"
+name.en-US = "Door Kickers"
 kind = "game"
 company = "KillHouse Games"
 category = "strategy"
@@ -580,7 +615,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.madfingergames.deadtrigger2"
-name = "Dead Trigger 2"
+name.en-US = "Dead Trigger 2"
 kind = "game"
 company = "MADFINGER Games"
 category = "shooter"
@@ -589,7 +624,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.madfingergames.monzo.allinone"
-name = "Monzo"
+name.en-US = "Monzo"
 kind = "game"
 company = "MADFINGER Games"
 category = "simulation"
@@ -598,7 +633,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.madfingergames.shadowgun"
-name = "Shadowgun"
+name.en-US = "Shadowgun"
 kind = "game"
 company = "MADFINGER Games"
 category = "shooter"
@@ -607,7 +642,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.microids.redjohnsonchroniclesGP"
-name = "Red Johnson's Chronicles"
+name.en-US = "Red Johnson's Chronicles"
 kind = "game"
 company = "Microids"
 category = "adventure"
@@ -616,7 +651,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.namcobandaigames.ridgeracerss"
-name = "Ridge Racer Slipstream"
+name.en-US = "Ridge Racer Slipstream"
 kind = "game"
 company = "Bandai Namco"
 category = "racing"
@@ -625,7 +660,9 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.osao.chronology"
-name = "Chronology"
+name.en-US = "Chronology"
+name.zh-CN = "时空穿越"
+name.ru-RU = "Хронология"
 kind = "game"
 company = "Osao Games"
 category = "puzzle"
@@ -634,7 +671,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.pastagames.ro1mobile"
-name = "Rayman Jungle Run"
+name.en-US = "Rayman Jungle Run"
 kind = "game"
 company = "Ubisoft"
 category = "action"
@@ -643,7 +680,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.playdead.limbo.full"
-name = "Limbo"
+name.en-US = "Limbo"
 kind = "game"
 company = "Playdead"
 category = "puzzle"
@@ -652,7 +689,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.rockstargames.gtavc"
-name = "Grand Theft Auto: Vice City"
+name.en-US = "Grand Theft Auto: Vice City"
 kind = "game"
 company = "Rockstar Games"
 category = "action"
@@ -661,7 +698,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.rovio.BadPiggiesHD"
-name = "Bad Piggies HD"
+name.en-US = "Bad Piggies HD"
 kind = "game"
 company = "Rovio"
 category = "puzzle"
@@ -670,7 +707,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.sega.sonicdash"
-name = "Sonic Dash"
+name.en-US = "Sonic Dash"
 kind = "game"
 company = "SEGA"
 category = "action"
@@ -679,7 +716,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.telltalegames.fables100"
-name = "The Wolf Among Us"
+name.en-US = "The Wolf Among Us"
 kind = "game"
 company = "Telltale Games"
 category = "adventure"
@@ -688,7 +725,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.ubisoft.assassin.pirates"
-name = "Assassin's Creed Pirates"
+name.en-US = "Assassin's Creed Pirates"
 kind = "game"
 company = "Ubisoft"
 category = "action"
@@ -697,7 +734,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.ubisoft.princeofpersia.shadowandflame.ggp"
-name = "Prince of Persia: The Shadow and the Flame"
+name.en-US = "Prince of Persia: The Shadow and the Flame"
 kind = "game"
 company = "Ubisoft"
 category = "action"
@@ -706,7 +743,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.ubisoft.rayman.fiestarun"
-name = "Rayman Fiesta Run"
+name.en-US = "Rayman Fiesta Run"
 kind = "game"
 company = "Ubisoft"
 category = "action"
@@ -715,7 +752,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "com.vividgames.godfire"
-name = "Godfire: Rise of Prometheus"
+name.en-US = "Godfire: Rise of Prometheus"
 kind = "game"
 company = "Vivid Games"
 category = "action"
@@ -724,7 +761,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 
 [[entry]]
 package = "org.ubisoft.premium.POPClassic"
-name = "Prince of Persia Classic"
+name.en-US = "Prince of Persia Classic"
 kind = "game"
 company = "Ubisoft"
 category = "action"
