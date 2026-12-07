@@ -11,7 +11,9 @@
 #   tested      { ogplay = "<OGPlay version>", platforms = [...] }   required
 #   store       google-play | amazon | samsung                       optional
 #   resolution  "<width>x<height>" set for this title                optional
-#   notes       { en = "...", zh = "..." }                           optional
+#   notes.<lang> Note in one language, e.g. notes.en-US = "..."      optional
+#               en-US is required once any note is given; languages are
+#               LANGS in tools/build.py, missing ones fall back to en-US
 
 updated = "2026-12-07"
 
@@ -23,7 +25,15 @@ company = "OGPlay"
 category = "casual"
 version = "1.0"
 tested = { ogplay = "0.5.0", platforms = ["macos"] }
-notes = { en = "OGPlay's own demo game", zh = "OGPlay 自带演示游戏" }
+notes.zh-CN = "OGPlay 自带演示游戏"
+notes.zh-TW = "OGPlay 內建示範遊戲"
+notes.en-US = "OGPlay's own demo game"
+notes.ja-JP = "OGPlay 付属のデモゲーム"
+notes.ko-KR = "OGPlay 기본 데모 게임"
+notes.ru-RU = "Демо-игра OGPlay"
+notes.es-ES = "Juego de demostración de OGPlay"
+notes.pt-BR = "Jogo de demonstração do OGPlay"
+notes.fr-FR = "Jeu de démonstration d'OGPlay"
 
 [[entry]]
 package = "com.rovio.angrybirds"
@@ -52,7 +62,15 @@ category = "racing"
 version = "1.1.3"
 resolution = "800x480"
 tested = { ogplay = "0.5.0", platforms = ["macos"] }
-notes = { en = "Samsung build", zh = "三星版" }
+notes.zh-CN = "三星版"
+notes.zh-TW = "三星版"
+notes.en-US = "Samsung build"
+notes.ja-JP = "Samsung 版"
+notes.ko-KR = "삼성 버전"
+notes.ru-RU = "Версия для Samsung"
+notes.es-ES = "Versión de Samsung"
+notes.pt-BR = "Versão Samsung"
+notes.fr-FR = "Version Samsung"
 
 [[entry]]
 package = "com.madfingergames.deadtrigger.mi"
@@ -72,7 +90,15 @@ category = "rpg"
 version = "3.5.5"
 resolution = "1024x600"
 tested = { ogplay = "0.5.0", platforms = ["macos"] }
-notes = { en = "Samsung P1000 tablet build", zh = "三星 P1000 平板版" }
+notes.zh-CN = "三星 P1000 平板版"
+notes.zh-TW = "三星 P1000 平板版"
+notes.en-US = "Samsung P1000 tablet build"
+notes.ja-JP = "Samsung P1000 タブレット版"
+notes.ko-KR = "삼성 P1000 태블릿 버전"
+notes.ru-RU = "Версия для планшета Samsung P1000"
+notes.es-ES = "Versión para la tableta Samsung P1000"
+notes.pt-BR = "Versão para o tablet Samsung P1000"
+notes.fr-FR = "Version pour tablette Samsung P1000"
 
 [[entry]]
 package = "com.bitmonster.lili"
@@ -286,7 +312,15 @@ company = "EA"
 category = "shooter"
 version = "1.0.58"
 tested = { ogplay = "0.5.0", platforms = ["macos"] }
-notes = { en = "Gamepad edition", zh = "手柄版" }
+notes.zh-CN = "手柄版"
+notes.zh-TW = "手把版"
+notes.en-US = "Gamepad edition"
+notes.ja-JP = "ゲームパッド版"
+notes.ko-KR = "게임패드 버전"
+notes.ru-RU = "Версия для геймпада"
+notes.es-ES = "Edición para mando"
+notes.pt-BR = "Edição para controle"
+notes.fr-FR = "Édition manette"
 
 [[entry]]
 package = "com.ea.games.nfs13_row"

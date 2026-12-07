@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{lang.default}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -12,13 +12,17 @@
 *{box-sizing:border-box}
 html{color-scheme:light dark}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+:lang(zh-TW) body{font-family:system-ui,-apple-system,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif}
+:lang(ja) body{font-family:system-ui,-apple-system,"Segoe UI","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif}
+:lang(ko) body{font-family:system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 .wrap{max-width:1120px;margin:0 auto;padding:24px 16px 40px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 h1{font-size:24px;line-height:1.25;margin:0}
 .lead{color:var(--muted);margin:8px 0 20px;max-width:760px}
 a{color:var(--accent)}
-button{font:inherit;font-size:14px;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:3px 10px;cursor:pointer}
-button:focus-visible,#q:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+button,select{font:inherit;font-size:14px;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:3px 10px;cursor:pointer}
+select{padding:3px 6px;max-width:50%}
+button:focus-visible,select:focus-visible,#q:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:12px}
 .seg{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px}
 .lbl{color:var(--muted);font-size:13px;margin-right:2px}
@@ -62,7 +66,7 @@ tr[data-kind] td{padding:0;border:0;min-width:0}
 <header>
 <div class="top">
 <h1 data-t="title">{{t:title}}</h1>
-<button id="lang" type="button" lang="zh-CN" hidden>中文</button>
+<select id="lang" aria-label="{{t:language}}" hidden>{{languages}}</select>
 </div>
 <p class="lead" data-t="lead">{{t:lead}}</p>
 </header>
@@ -102,27 +106,36 @@ tr[data-kind] td{padding:0;border:0;min-width:0}
   const body = $("#list tbody"), empty = $("#empty"), q = $("#q");
   const rows = [...body.querySelectorAll("tr[data-kind]")];
   const params = new URLSearchParams(location.search);
-  const auto = /^zh\b/i.test(navigator.language) ? "zh" : "en";
+  const langSel = $("#lang");
+  const langs = [...langSel.options].map((o) => o.value);
+  // Same rules as OGPlay's UiLanguageForLocale: Traditional Chinese for Hant/TW/HK/MO,
+  // other zh to Simplified, pt to pt-BR, other languages by base, English otherwise.
+  const resolve = (tag) => {
+    const parts = String(tag || "").toLowerCase().split(/[-_]/);
+    if (parts[0] === "zh") return parts.slice(1).some((p) => ["hant", "tw", "hk", "mo"].includes(p)) ? "zh-TW" : "zh-CN";
+    return langs.find((l) => l.toLowerCase().split("-")[0] === parts[0]) || "{{lang.default}}";
+  };
+  const auto = resolve(navigator.language);
   let saved = null;
   try { saved = localStorage.getItem("ogplay.lang"); } catch (e) {}
   const pick = (v, ok, d) => (ok.includes(v) ? v : d);
+  const wanted = params.get("lang") || saved;
   const st = {
-    lang: pick(params.get("lang") || saved, ["en", "zh"], auto),
+    lang: wanted ? (langs.includes(wanted) ? wanted : resolve(wanted)) : auto,
     kind: pick(params.get("kind"), ["all", "game", "app"], "all"),
     group: pick(params.get("group"), ["none", "company", "category"], "none"),
   };
   q.value = params.get("q") || "";
-  const t = (k) => T[st.lang][k] ?? T.en[k] ?? k;
+  const t = (k) => T[st.lang][k] ?? T["{{lang.default}}"][k] ?? k;
 
   function translate() {
-    document.documentElement.lang = st.lang === "zh" ? "zh-CN" : "en";
+    document.documentElement.lang = st.lang;
     document.title = t("title");
     for (const el of document.querySelectorAll("[data-t]")) el.textContent = t(el.dataset.t);
     q.placeholder = t("search");
     q.setAttribute("aria-label", t("search"));
-    const lang = $("#lang");
-    lang.textContent = st.lang === "zh" ? "English" : "中文";
-    lang.lang = st.lang === "zh" ? "en" : "zh-CN";
+    langSel.value = st.lang;
+    langSel.setAttribute("aria-label", t("language"));
   }
 
   function render() {
@@ -181,15 +194,15 @@ tr[data-kind] td{padding:0;border:0;min-width:0}
     if (b) { st.group = b.dataset.v; render(); }
   });
   q.addEventListener("input", render);
-  $("#lang").addEventListener("click", () => {
-    st.lang = st.lang === "zh" ? "en" : "zh";
+  langSel.addEventListener("change", () => {
+    st.lang = langSel.value;
     try { localStorage.setItem("ogplay.lang", st.lang); } catch (e) {}
     translate();
     render();
   });
 
   $("#bar").hidden = false;
-  $("#lang").hidden = false;
+  langSel.hidden = false;
   translate();
   render();
 })();

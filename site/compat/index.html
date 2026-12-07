@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -12,13 +12,17 @@
 *{box-sizing:border-box}
 html{color-scheme:light dark}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+:lang(zh-TW) body{font-family:system-ui,-apple-system,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif}
+:lang(ja) body{font-family:system-ui,-apple-system,"Segoe UI","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif}
+:lang(ko) body{font-family:system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 .wrap{max-width:1120px;margin:0 auto;padding:24px 16px 40px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 h1{font-size:24px;line-height:1.25;margin:0}
 .lead{color:var(--muted);margin:8px 0 20px;max-width:760px}
 a{color:var(--accent)}
-button{font:inherit;font-size:14px;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:3px 10px;cursor:pointer}
-button:focus-visible,#q:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+button,select{font:inherit;font-size:14px;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:3px 10px;cursor:pointer}
+select{padding:3px 6px;max-width:50%}
+button:focus-visible,select:focus-visible,#q:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:12px}
 .seg{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px}
 .lbl{color:var(--muted);font-size:13px;margin-right:2px}
@@ -62,7 +66,7 @@ tr[data-kind] td{padding:0;border:0;min-width:0}
 <header>
 <div class="top">
 <h1 data-t="title">OGPlay Compatibility</h1>
-<button id="lang" type="button" lang="zh-CN" hidden>中文</button>
+<select id="lang" aria-label="Language" hidden><option value="zh-CN" lang="zh-CN">简体中文</option><option value="zh-TW" lang="zh-TW">繁體中文</option><option value="en-US" lang="en-US">English</option><option value="ja-JP" lang="ja-JP">日本語</option><option value="ko-KR" lang="ko-KR">한국어</option><option value="ru-RU" lang="ru-RU">Русский</option><option value="es-ES" lang="es-ES">Español</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="fr-FR" lang="fr-FR">Français</option></select>
 </div>
 <p class="lead" data-t="lead">This list only includes games and apps tested by the developer on OGPlay. Other titles may also work even if they are not listed here. Listed titles reach in-game or the main screen with working video and audio. Later levels have not been checked individually, so a full playthrough is not guaranteed. Other versions of the same title may behave differently.</p>
 </header>
@@ -167,7 +171,7 @@ tr[data-kind] td{padding:0;border:0;min-width:0}
 <p><a href="https://github.com/poping520/OGPlay">OGPlay</a> · <a href="https://github.com/poping520/ogplay-site/issues" data-t="report">Report compatibility</a> · <span data-t="updated">Updated</span> 2026-12-07</p>
 </footer>
 </div>
-<script type="application/json" id="i18n">{"en":{"all":"All","app":"Apps","c.action":"Action","c.adventure":"Adventure","c.casual":"Casual","c.education":"Education","c.media":"Media","c.productivity":"Productivity","c.puzzle":"Puzzle","c.racing":"Racing","c.reading":"Reading","c.rpg":"RPG","c.shooter":"Shooter","c.simulation":"Simulation","c.sports":"Sports","c.strategy":"Strategy","c.tools":"Tools","category":"Category","colName":"Name","colNotes":"Notes","colTested":"Tested on","colVersion":"Version","company":"Company","empty":"No matching entries","game":"Games","groupBy":"Group by","lead":"This list only includes games and apps tested by the developer on OGPlay. Other titles may also work even if they are not listed here. Listed titles reach in-game or the main screen with working video and audio. Later levels have not been checked individually, so a full playthrough is not guaranteed. Other versions of the same title may behave differently.","n.com.ea.games.meinfiltrator_gamepad":"Gamepad edition","n.com.gameloft.android.GAND.GloftAsphalt5.asphalt5":"Samsung build","n.com.gameloft.android.GAND.GloftDUNQ.DungeonHunter":"Samsung P1000 tablet build","n.org.ogplay.sweetshop":"OGPlay's own demo game","none":"None","report":"Report compatibility","res":"Resolution","s.amazon":"Amazon Appstore","s.google-play":"Google Play","s.samsung":"Samsung Apps","search":"Search name, package or company","title":"OGPlay Compatibility","trademark":"Names, icons and trademarks belong to their respective owners. Icons are shown only to identify each title.","updated":"Updated"},"zh":{"all":"全部","app":"应用","c.action":"动作","c.adventure":"冒险","c.casual":"休闲","c.education":"教育","c.media":"影音","c.productivity":"效率","c.puzzle":"益智","c.racing":"赛车","c.reading":"阅读","c.rpg":"角色扮演","c.shooter":"射击","c.simulation":"模拟","c.sports":"体育","c.strategy":"策略","c.tools":"工具","category":"类型","colName":"名称","colNotes":"备注","colTested":"测试环境","colVersion":"版本","company":"公司","empty":"没有符合条件的条目","game":"游戏","groupBy":"分组","lead":"本列表仅收录开发者在 OGPlay 上实际测试过的游戏和应用，未列出的作品也可能正常运行。已收录的作品均能进入游戏或主界面，画面和声音正常。后续关卡未逐一检查，不代表能完整通关；同一作品的其他版本表现可能不同。","n.com.ea.games.meinfiltrator_gamepad":"手柄版","n.com.gameloft.android.GAND.GloftAsphalt5.asphalt5":"三星版","n.com.gameloft.android.GAND.GloftDUNQ.DungeonHunter":"三星 P1000 平板版","n.org.ogplay.sweetshop":"OGPlay 自带演示游戏","none":"不分组","report":"提交兼容报告","res":"分辨率","s.amazon":"亚马逊应用商店","s.google-play":"Google Play","s.samsung":"三星应用商店","search":"搜索名称、包名或公司","title":"OGPlay 兼容列表","trademark":"名称、图标及商标归各自所有者，图标仅用于标识作品。","updated":"更新于"}}</script>
+<script type="application/json" id="i18n">{"en-US":{"all":"All","app":"Apps","c.action":"Action","c.adventure":"Adventure","c.casual":"Casual","c.education":"Education","c.media":"Media","c.productivity":"Productivity","c.puzzle":"Puzzle","c.racing":"Racing","c.reading":"Reading","c.rpg":"RPG","c.shooter":"Shooter","c.simulation":"Simulation","c.sports":"Sports","c.strategy":"Strategy","c.tools":"Tools","category":"Category","colName":"Name","colNotes":"Notes","colTested":"Tested on","colVersion":"Version","company":"Company","empty":"No matching entries","game":"Games","groupBy":"Group by","language":"Language","lead":"This list only includes games and apps tested by the developer on OGPlay. Other titles may also work even if they are not listed here. Listed titles reach in-game or the main screen with working video and audio. Later levels have not been checked individually, so a full playthrough is not guaranteed. Other versions of the same title may behave differently.","n.com.ea.games.meinfiltrator_gamepad":"Gamepad edition","n.com.gameloft.android.GAND.GloftAsphalt5.asphalt5":"Samsung build","n.com.gameloft.android.GAND.GloftDUNQ.DungeonHunter":"Samsung P1000 tablet build","n.org.ogplay.sweetshop":"OGPlay's own demo game","none":"None","report":"Report compatibility","res":"Resolution","s.amazon":"Amazon Appstore","s.google-play":"Google Play","s.samsung":"Samsung Apps","search":"Search name, package or company","title":"OGPlay Compatibility","trademark":"Names, icons and trademarks belong to their respective owners. Icons are shown only to identify each title.","updated":"Updated"},"es-ES":{"all":"Todos","app":"Aplicaciones","c.action":"Acción","c.adventure":"Aventura","c.casual":"Casual","c.education":"Educación","c.media":"Multimedia","c.productivity":"Productividad","c.puzzle":"Puzles","c.racing":"Carreras","c.reading":"Lectura","c.rpg":"Rol","c.shooter":"Disparos","c.simulation":"Simulación","c.sports":"Deportes","c.strategy":"Estrategia","c.tools":"Herramientas","category":"Categoría","colName":"Nombre","colNotes":"Notas","colTested":"Probado en","colVersion":"Versión","company":"Empresa","empty":"No hay resultados","game":"Juegos","groupBy":"Agrupar por","language":"Idioma","lead":"Esta lista solo incluye juegos y aplicaciones que el desarrollador ha probado en OGPlay; otros títulos que no aparecen aquí también pueden funcionar. Los títulos incluidos llegan a la partida o a la pantalla principal con imagen y sonido correctos. Los niveles posteriores no se han revisado uno por uno, por lo que no se garantiza poder completarlos. Otras versiones del mismo título pueden comportarse de forma distinta.","n.com.ea.games.meinfiltrator_gamepad":"Edición para mando","n.com.gameloft.android.GAND.GloftAsphalt5.asphalt5":"Versión de Samsung","n.com.gameloft.android.GAND.GloftDUNQ.DungeonHunter":"Versión para la tableta Samsung P1000","n.org.ogplay.sweetshop":"Juego de demostración de OGPlay","none":"Ninguno","report":"Informar de compatibilidad","res":"Resolución","s.amazon":"Amazon Appstore","s.google-play":"Google Play","s.samsung":"Samsung Apps","search":"Buscar por nombre, paquete o empresa","title":"Compatibilidad de OGPlay","trademark":"Los nombres, iconos y marcas comerciales pertenecen a sus respectivos propietarios. Los iconos se muestran solo para identificar cada título.","updated":"Actualizado el"},"fr-FR":{"all":"Tous","app":"Applications","c.action":"Action","c.adventure":"Aventure","c.casual":"Casual","c.education":"Éducation","c.media":"Multimédia","c.productivity":"Productivité","c.puzzle":"Réflexion","c.racing":"Course","c.reading":"Lecture","c.rpg":"RPG","c.shooter":"Tir","c.simulation":"Simulation","c.sports":"Sport","c.strategy":"Stratégie","c.tools":"Outils","category":"Catégorie","colName":"Nom","colNotes":"Remarques","colTested":"Testé sur","colVersion":"Version","company":"Société","empty":"Aucun résultat","game":"Jeux","groupBy":"Grouper par","language":"Langue","lead":"Cette liste ne comprend que les jeux et applications testés par le développeur sur OGPlay ; d'autres titres peuvent aussi fonctionner sans y figurer. Les titres listés atteignent la partie ou l'écran principal avec une image et un son corrects. Les niveaux suivants n'ont pas été vérifiés un par un : il n'est donc pas garanti de pouvoir finir le jeu. D'autres versions d'un même titre peuvent se comporter différemment.","n.com.ea.games.meinfiltrator_gamepad":"Édition manette","n.com.gameloft.android.GAND.GloftAsphalt5.asphalt5":"Version Samsung","n.com.gameloft.android.GAND.GloftDUNQ.DungeonHunter":"Version pour tablette Samsung P1000","n.org.ogplay.sweetshop":"Jeu de démonstration d'OGPlay","none":"Aucun","report":"Signaler la compatibilité","res":"Résolution","s.amazon":"Amazon Appstore","s.google-play":"Google Play","s.samsung":"Samsung Apps","search":"Rechercher un nom, un paquet ou une société","title":"Compatibilité OGPlay","trademark":"Les noms, icônes et marques appartiennent à leurs propriétaires respectifs. Les icônes servent uniquement à identifier chaque titre.","updated":"Mis à jour le"},"ja-JP":{"all":"すべて","app":"アプリ","c.action":"アクション","c.adventure":"アドベンチャー","c.casual":"カジュアル","c.education":"教育","c.media":"メディア","c.productivity":"仕事効率化","c.puzzle":"パズル","c.racing":"レース","c.reading":"書籍","c.rpg":"RPG","c.shooter":"シューティング","c.simulation":"シミュレーション","c.sports":"スポーツ","c.strategy":"ストラテジー","c.tools":"ツール","category":"カテゴリ","colName":"名前","colNotes":"備考","colTested":"テスト環境","colVersion":"バージョン","company":"会社","empty":"該当する項目はありません","game":"ゲーム","groupBy":"グループ","language":"言語","lead":"このリストには、開発者が OGPlay で実際にテストしたゲームとアプリのみを掲載しています。掲載されていないタイトルも動作する場合があります。掲載タイトルはゲーム本編またはメイン画面まで進み、映像と音声が正常に動作します。以降のステージは個別に確認していないため、最後までプレイできることは保証しません。同じタイトルでもバージョンによって動作が異なる場合があります。","n.com.ea.games.meinfiltrator_gamepad":"ゲームパッド版","n.com.gameloft.android.GAND.GloftAsphalt5.asphalt5":"Samsung 版","n.com.gameloft.android.GAND.GloftDUNQ.DungeonHunter":"Samsung P1000 タブレット版","n.org.ogplay.sweetshop":"OGPlay 付属のデモゲーム","none":"なし","report":"互換性を報告","res":"解像度","s.amazon":"Amazon アプリストア","s.google-play":"Google Play","s.samsung":"Samsung Apps","search":"名前・パッケージ名・会社で検索","title":"OGPlay 互換性リスト","trademark":"名称、アイコン、商標はそれぞれの権利者に帰属します。アイコンは各タイトルを識別する目的でのみ表示しています。","updated":"更新日"},"ko-KR":{"all":"전체","app":"앱","c.action":"액션","c.adventure":"어드벤처","c.casual":"캐주얼","c.education":"교육","c.media":"미디어","c.productivity":"생산성","c.puzzle":"퍼즐","c.racing":"레이싱","c.reading":"도서","c.rpg":"RPG","c.shooter":"슈팅","c.simulation":"시뮬레이션","c.sports":"스포츠","c.strategy":"전략","c.tools":"도구","category":"카테고리","colName":"이름","colNotes":"비고","colTested":"테스트 환경","colVersion":"버전","company":"회사","empty":"일치하는 항목이 없습니다","game":"게임","groupBy":"그룹","language":"언어","lead":"이 목록에는 개발자가 OGPlay에서 직접 테스트한 게임과 앱만 포함되어 있으며, 목록에 없는 타이틀도 정상적으로 실행될 수 있습니다. 목록의 타이틀은 게임 본편 또는 메인 화면까지 진입하며 영상과 소리가 정상입니다. 이후 스테이지는 하나하나 확인하지 않았으므로 끝까지 플레이할 수 있다고 보장하지는 않습니다. 같은 타이틀이라도 버전에 따라 다르게 동작할 수 있습니다.","n.com.ea.games.meinfiltrator_gamepad":"게임패드 버전","n.com.gameloft.android.GAND.GloftAsphalt5.asphalt5":"삼성 버전","n.com.gameloft.android.GAND.GloftDUNQ.DungeonHunter":"삼성 P1000 태블릿 버전","n.org.ogplay.sweetshop":"OGPlay 기본 데모 게임","none":"없음","report":"호환성 제보","res":"해상도","s.amazon":"Amazon 앱스토어","s.google-play":"Google Play","s.samsung":"Samsung Apps","search":"이름, 패키지 또는 회사 검색","title":"OGPlay 호환성 목록","trademark":"이름, 아이콘 및 상표는 각 소유자에게 있습니다. 아이콘은 각 타이틀을 식별하는 용도로만 표시됩니다.","updated":"업데이트"},"pt-BR":{"all":"Todos","app":"Aplicativos","c.action":"Ação","c.adventure":"Aventura","c.casual":"Casual","c.education":"Educação","c.media":"Mídia","c.productivity":"Produtividade","c.puzzle":"Quebra-cabeça","c.racing":"Corrida","c.reading":"Leitura","c.rpg":"RPG","c.shooter":"Tiro","c.simulation":"Simulação","c.sports":"Esportes","c.strategy":"Estratégia","c.tools":"Ferramentas","category":"Categoria","colName":"Nome","colNotes":"Observações","colTested":"Testado em","colVersion":"Versão","company":"Empresa","empty":"Nenhum resultado","game":"Jogos","groupBy":"Agrupar por","language":"Idioma","lead":"Esta lista inclui apenas jogos e aplicativos testados pelo desenvolvedor no OGPlay; títulos que não aparecem aqui também podem funcionar. Os títulos listados chegam à partida ou à tela principal com imagem e som funcionando. As fases seguintes não foram verificadas uma a uma, então não há garantia de que seja possível jogar até o fim. Outras versões do mesmo título podem se comportar de forma diferente.","n.com.ea.games.meinfiltrator_gamepad":"Edição para controle","n.com.gameloft.android.GAND.GloftAsphalt5.asphalt5":"Versão Samsung","n.com.gameloft.android.GAND.GloftDUNQ.DungeonHunter":"Versão para o tablet Samsung P1000","n.org.ogplay.sweetshop":"Jogo de demonstração do OGPlay","none":"Nenhum","report":"Relatar compatibilidade","res":"Resolução","s.amazon":"Amazon Appstore","s.google-play":"Google Play","s.samsung":"Samsung Apps","search":"Buscar por nome, pacote ou empresa","title":"Compatibilidade do OGPlay","trademark":"Nomes, ícones e marcas registradas pertencem aos respectivos proprietários. Os ícones são exibidos apenas para identificar cada título.","updated":"Atualizado em"},"ru-RU":{"all":"Все","app":"Приложения","c.action":"Экшен","c.adventure":"Приключения","c.casual":"Казуальные","c.education":"Образование","c.media":"Медиа","c.productivity":"Продуктивность","c.puzzle":"Головоломки","c.racing":"Гонки","c.reading":"Чтение","c.rpg":"RPG","c.shooter":"Шутеры","c.simulation":"Симуляторы","c.sports":"Спорт","c.strategy":"Стратегии","c.tools":"Инструменты","category":"Категория","colName":"Название","colNotes":"Примечания","colTested":"Проверено на","colVersion":"Версия","company":"Компания","empty":"Ничего не найдено","game":"Игры","groupBy":"Группировка","language":"Язык","lead":"В этот список входят только игры и приложения, которые разработчик проверил в OGPlay; другие тоже могут работать. Перечисленные игры и приложения доходят до игрового процесса или главного экрана с нормальными изображением и звуком. Последующие уровни отдельно не проверялись, поэтому полное прохождение не гарантируется. Другие версии того же продукта могут работать иначе.","n.com.ea.games.meinfiltrator_gamepad":"Версия для геймпада","n.com.gameloft.android.GAND.GloftAsphalt5.asphalt5":"Версия для Samsung","n.com.gameloft.android.GAND.GloftDUNQ.DungeonHunter":"Версия для планшета Samsung P1000","n.org.ogplay.sweetshop":"Демо-игра OGPlay","none":"Нет","report":"Сообщить о совместимости","res":"Разрешение","s.amazon":"Amazon Appstore","s.google-play":"Google Play","s.samsung":"Samsung Apps","search":"Поиск по названию, пакету или компании","title":"Совместимость OGPlay","trademark":"Названия, значки и товарные знаки принадлежат их владельцам. Значки показаны только для обозначения продуктов.","updated":"Обновлено"},"zh-CN":{"all":"全部","app":"应用","c.action":"动作","c.adventure":"冒险","c.casual":"休闲","c.education":"教育","c.media":"影音","c.productivity":"效率","c.puzzle":"益智","c.racing":"赛车","c.reading":"阅读","c.rpg":"角色扮演","c.shooter":"射击","c.simulation":"模拟","c.sports":"体育","c.strategy":"策略","c.tools":"工具","category":"类型","colName":"名称","colNotes":"备注","colTested":"测试环境","colVersion":"版本","company":"公司","empty":"没有符合条件的条目","game":"游戏","groupBy":"分组","language":"语言","lead":"本列表仅收录开发者在 OGPlay 上实际测试过的游戏和应用，未列出的作品也可能正常运行。已收录的作品均能进入游戏或主界面，画面和声音正常。后续关卡未逐一检查，不代表能完整通关；同一作品的其他版本表现可能不同。","n.com.ea.games.meinfiltrator_gamepad":"手柄版","n.com.gameloft.android.GAND.GloftAsphalt5.asphalt5":"三星版","n.com.gameloft.android.GAND.GloftDUNQ.DungeonHunter":"三星 P1000 平板版","n.org.ogplay.sweetshop":"OGPlay 自带演示游戏","none":"不分组","report":"提交兼容报告","res":"分辨率","s.amazon":"亚马逊应用商店","s.google-play":"Google Play","s.samsung":"三星应用商店","search":"搜索名称、包名或公司","title":"OGPlay 兼容列表","trademark":"名称、图标及商标归各自所有者，图标仅用于标识作品。","updated":"更新于"},"zh-TW":{"all":"全部","app":"應用程式","c.action":"動作","c.adventure":"冒險","c.casual":"休閒","c.education":"教育","c.media":"影音","c.productivity":"生產力","c.puzzle":"益智","c.racing":"賽車","c.reading":"閱讀","c.rpg":"角色扮演","c.shooter":"射擊","c.simulation":"模擬","c.sports":"體育","c.strategy":"策略","c.tools":"工具","category":"類型","colName":"名稱","colNotes":"備註","colTested":"測試環境","colVersion":"版本","company":"公司","empty":"沒有符合條件的項目","game":"遊戲","groupBy":"分組","language":"語言","lead":"本清單僅收錄開發者在 OGPlay 上實際測試過的遊戲和應用程式，未列出的作品也可能正常執行。已收錄的作品均能進入遊戲或主畫面，畫面和聲音正常。後續關卡未逐一檢查，不代表能完整破關；同一作品的其他版本表現可能不同。","n.com.ea.games.meinfiltrator_gamepad":"手把版","n.com.gameloft.android.GAND.GloftAsphalt5.asphalt5":"三星版","n.com.gameloft.android.GAND.GloftDUNQ.DungeonHunter":"三星 P1000 平板版","n.org.ogplay.sweetshop":"OGPlay 內建示範遊戲","none":"不分組","report":"回報相容性","res":"解析度","s.amazon":"亞馬遜應用程式商店","s.google-play":"Google Play","s.samsung":"三星應用程式商店","search":"搜尋名稱、套件名稱或公司","title":"OGPlay 相容性清單","trademark":"名稱、圖示及商標歸各自所有者，圖示僅用於標識作品。","updated":"更新於"}}</script>
 <script>
 (() => {
   const T = JSON.parse(document.getElementById("i18n").textContent);
@@ -175,27 +179,36 @@ tr[data-kind] td{padding:0;border:0;min-width:0}
   const body = $("#list tbody"), empty = $("#empty"), q = $("#q");
   const rows = [...body.querySelectorAll("tr[data-kind]")];
   const params = new URLSearchParams(location.search);
-  const auto = /^zh\b/i.test(navigator.language) ? "zh" : "en";
+  const langSel = $("#lang");
+  const langs = [...langSel.options].map((o) => o.value);
+  // Same rules as OGPlay's UiLanguageForLocale: Traditional Chinese for Hant/TW/HK/MO,
+  // other zh to Simplified, pt to pt-BR, other languages by base, English otherwise.
+  const resolve = (tag) => {
+    const parts = String(tag || "").toLowerCase().split(/[-_]/);
+    if (parts[0] === "zh") return parts.slice(1).some((p) => ["hant", "tw", "hk", "mo"].includes(p)) ? "zh-TW" : "zh-CN";
+    return langs.find((l) => l.toLowerCase().split("-")[0] === parts[0]) || "en-US";
+  };
+  const auto = resolve(navigator.language);
   let saved = null;
   try { saved = localStorage.getItem("ogplay.lang"); } catch (e) {}
   const pick = (v, ok, d) => (ok.includes(v) ? v : d);
+  const wanted = params.get("lang") || saved;
   const st = {
-    lang: pick(params.get("lang") || saved, ["en", "zh"], auto),
+    lang: wanted ? (langs.includes(wanted) ? wanted : resolve(wanted)) : auto,
     kind: pick(params.get("kind"), ["all", "game", "app"], "all"),
     group: pick(params.get("group"), ["none", "company", "category"], "none"),
   };
   q.value = params.get("q") || "";
-  const t = (k) => T[st.lang][k] ?? T.en[k] ?? k;
+  const t = (k) => T[st.lang][k] ?? T["en-US"][k] ?? k;
 
   function translate() {
-    document.documentElement.lang = st.lang === "zh" ? "zh-CN" : "en";
+    document.documentElement.lang = st.lang;
     document.title = t("title");
     for (const el of document.querySelectorAll("[data-t]")) el.textContent = t(el.dataset.t);
     q.placeholder = t("search");
     q.setAttribute("aria-label", t("search"));
-    const lang = $("#lang");
-    lang.textContent = st.lang === "zh" ? "English" : "中文";
-    lang.lang = st.lang === "zh" ? "en" : "zh-CN";
+    langSel.value = st.lang;
+    langSel.setAttribute("aria-label", t("language"));
   }
 
   function render() {
@@ -254,15 +267,15 @@ tr[data-kind] td{padding:0;border:0;min-width:0}
     if (b) { st.group = b.dataset.v; render(); }
   });
   q.addEventListener("input", render);
-  $("#lang").addEventListener("click", () => {
-    st.lang = st.lang === "zh" ? "en" : "zh";
+  langSel.addEventListener("change", () => {
+    st.lang = langSel.value;
     try { localStorage.setItem("ogplay.lang", st.lang); } catch (e) {}
     translate();
     render();
   });
 
   $("#bar").hidden = false;
-  $("#lang").hidden = false;
+  langSel.hidden = false;
   translate();
   render();
 })();

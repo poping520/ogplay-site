@@ -10,7 +10,7 @@ Website for [OGPlay](https://github.com/poping520/OGPlay), published with GitHub
 | --- | --- |
 | `data/apps.toml` | Compatibility data — the only file edited by hand for new entries |
 | `templates/compat.html` | Page template (inline CSS and JS, no external resources) |
-| `tools/build.py` | Validates the data and generates `site/compat/index.html` |
+| `tools/build.py` | Validates the data, holds the page translations and generates `site/compat/index.html` |
 | `site/` | Published as-is; generated pages are committed |
 | `site/compat/icons/<package>.webp` | 96×96 app icons |
 
@@ -34,6 +34,11 @@ Requires Python 3.11+.
    ```bash
    python3 tools/build.py
    ```
+
+The page is offered in the nine languages OGPlay supports (`LANGS` in `tools/build.py`)
+and follows the browser language the way OGPlay follows the system one. A new UI string
+needs a translation for every language; entry notes need `notes.en-US`, and missing
+languages fall back to it.
 
 Preview locally with `python3 -m http.server -d site`, then open http://localhost:8000/compat/.
 
