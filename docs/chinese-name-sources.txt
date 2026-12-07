@@ -1,0 +1,159 @@
+剩余游戏中文名称补充核查
+日期：2026-12-07
+
+范围：从用户已经补过译名的当前工作区出发，检查 26 个简体缺失条目和 27 个繁体缺失条目。
+结果：本轮为 7 个条目新增 11 个名称（简体 6 个、繁体 5 个）。所有英文名称、已有译名和其他字段保持原样。
+原则：仅补能确认发行商正式使用的名称，不采用自行翻译、社区译名或其他作品/版本的名称。
+本文件是本轮补充记录；docs/name-localization-audit.txt 是第一次迁移时的历史记录。
+
+1. 新增名称：包名 → 语言 → 名称 → 依据
+
+com.KickBack.LostEchoAdventure → zh-CN → 回声迷踪
+  依据：KickBack 的 Google Play 简体页面标题和开发者介绍均使用「回声迷踪」。
+  来源：https://play.google.com/store/apps/details?hl=zh&id=com.KickBack.LostEchoAdventure
+
+com.KickBack.LostEchoAdventure → zh-TW → 回聲迷蹤
+  依据：Apple 官方 Lookup API（id=693045097, country=tw, lang=zh_tw）返回的开发者繁体描述使用「回聲迷蹤」。trackName 混用了「踪」，本次采用同一开发者描述中的完整繁体字形，不自行翻译。
+  来源：https://apps.apple.com/tw/app/lost-echo/id693045097?l=zh-Hant
+
+com.eamobile.nfsshift_row_wf → zh-TW → 極速快感：進化世代
+  依据：2011-03-21 台湾大哥大与 EA Mobile 签订独家 Android 发行协议的官方新闻稿列出「極速快感：進化世代 HD」。采用本作地区标题，不额外给原条目增加 HD 版本后缀。
+  来源：https://corp.taiwanmobile.com/press-release/news/press_20110321_690779.html
+
+com.g5e.islandcastawaypg.android → zh-CN → The Island Castaway：失落世界
+  依据：G5 简体页面 H1 为「The Island Castaway®：失落世界」。保留官方英文主名，只省略注册商标符号；没有改写成未经本页确认的「孤岛余生」名称。
+  来源：https://www.g5.com/zh/games/island-castaway-lost-world
+
+com.g5e.islandcastawaypg.android → zh-TW → The Island Castaway：失落的世界
+  依据：G5 繁体页面 H1 为「The Island Castaway®：失落的世界」。保留其与简体版不同的「的」字，只省略注册商标符号。
+  来源：https://www.g5.com/zh-hk/games/island-castaway-lost-world
+
+com.gameloft.android.ANMP.GloftG4HM → zh-CN → 里约热内卢：圣徒之城
+  依据：Gameloft 简体官网 H1 为「里约热内卢：圣徒之城」。
+  来源：https://www.gameloft.com/zh-hans/game/gangstar-rio/
+
+com.gameloft.android.ANMP.GloftG4HM → zh-TW → 孤膽車神之里約熱內盧：聖徒之城
+  依据：Gameloft 繁体官网 H1 为「孤膽車神之里約熱內盧：聖徒之城」。保留完整官方标题，未只做简繁转换。
+  来源：https://www.gameloft.com/zh-hant/game/gangstar-rio/
+
+com.khg.doorkickers → zh-CN → 破门而入
+  依据：KillHouse 的 Steam 简体官方产品简介以「破门而入是一款创新的即时战略游戏」开头。采用发行商简介中的标题；不是用户评论里的译名。
+  来源：https://store.steampowered.com/app/248610/Door_Kickers/?l=schinese
+
+com.pastagames.ro1mobile → zh-CN → 雷曼：丛林探险
+  依据：育碧中国移动版游戏产品页标题为「雷曼：丛林探险」。
+  来源：https://zh-cn.ubisoft.com/games/rjr
+
+com.pastagames.ro1mobile → zh-TW → 雷曼：叢林探險
+  依据：育碧繁体商店中同作再发行版的产品卡片使用「雷曼：叢林探險」。
+  来源：https://store.ubisoft.com/sea/genre-platformer?lang=zh_TW
+
+com.ubisoft.rayman.fiestarun → zh-CN → 雷曼：嘉年华
+  依据：育碧中国移动版产品页 H1 为「雷曼：嘉年华」。采用移动版用名；其后来 PC 商品名还出现「竞速嘉年华」，未替换为 PC 版本措辞。
+  来源：https://zh-cn.ubisoft.com/games/rfr
+
+Lost Echo 的官方 Apple 接口补充：
+https://itunes.apple.com/lookup?id=693045097&country=us&lang=zh_cn
+https://itunes.apple.com/lookup?id=693045097&country=tw&lang=zh_tw
+简体接口 trackName 为「回声迷踪」；繁体接口开发者描述为「回聲迷蹤」。
+
+2. 本轮检查后仍保留英文的条目
+
+com.elevenbitstudios.AnomalyKorea — Anomaly Korea
+  zh-CN / zh-TW：仅找到媒体/社区使用「异形：高丽战区」等名称，官方 Steam 简体页面保留 Anomaly Korea；未取得发行商正式中文标题依据。
+  参考：https://store.steampowered.com/app/251530/Anomaly_Korea/?l=schinese
+
+com.elevenbitstudios.AnomalyWarzoneEarthHD — Anomaly Warzone Earth HD
+  zh-CN / zh-TW：发行商台湾 App Store 及 Steam 页面均保留英文标题。未采用社区的「异形：地球战区」，也不把不同平台的 HD 版本名混填。
+  参考：https://store.steampowered.com/app/91200/Anomaly_Warzone_Earth/?l=schinese
+
+com.crescentmoongames.aralon — Aralon: Sword and Shadow
+  zh-CN / zh-TW：「阿瓦隆」「阿拉隆」等完整中文名缺少可靠发行商依据。另一款作品的 Google Play 中文描述虽提及 Aralon 加中文副标题，但不同中文 locale 的文本混杂、译法不一致，未据此确认本作正式地区标题。
+  参考：https://play.google.com/store/apps/details?hl=zh-CN&id=com.crescentmoongames.ravensword2
+
+com.activision.callofduty.striketeam — Call of Duty: Strike Team
+  zh-CN / zh-TW：动视原始上市材料使用英文名；「使命召唤：突击队／決勝時刻：突擊隊」本轮仅找到二手称呼，没有可核验的发行商地区标题。
+  参考：https://investor.activisionblizzard.com/static-files/2a163a74-a7de-4252-a874-c7da0c9ca5f9
+
+com.vividgames.godfire — Godfire: Rise of Prometheus
+  zh-CN / zh-TW：库中的「上帝之火」缺少副标题；媒体的多种完整译法未在可靠的发行商中文页面得到确认，未自行补译。
+
+com.gameloft.android.ANMP.GloftGTHY — GT Racing: Hyundai Edition
+  zh-CN / zh-TW：Gameloft 的现代合作发布稿只有英文版本名；未确认完整官方中文名，不把普通 Motor Academy 版或 GT Racing 2 的中文名套入现代特别版。
+  参考：https://www.gameloft.com/newsroom/hyundai-s-veloster-turbo-genesis-coupe-to-star-2508
+
+com.g5e.lettersfull.full — Letters from Nowhere
+  zh-CN / zh-TW：当前 G5 官网可查的是 Hidden Object Mystery 免费后续作品；原条目为 com.g5e.lettersfull.full 的旧付费版，不能把后续作品的中文副标题填到原版。「神秘来信」等称呼未确认发行商原始依据。
+  参考：https://www.g5.com/zh/games/letters-from-nowhere-hidden-object-mystery
+
+com.bitmonster.lili — Lili
+  zh-CN / zh-TW：「莉莉」「莉利」「英雄莉莉」等二手称呼存在差异；未确认发行商正式中文名，未按英文人名自行音译。
+
+com.amazon.games.lostwithin — Lost Within
+  zh-CN / zh-TW：未找到发行商正式使用「迷失自我」等中文名称的可靠原始依据；库中为英文原名。
+
+com.madfingergames.monzo.allinone — Monzo
+  zh-CN / zh-TW：库中为 Monzo All In One；未取得中文作品标题依据，不自行音译 Monzo 或用「模型制作」等类型说明替代标题。
+
+com.crescentmoongames.ravensword2 — Ravensword: Shadowlands
+  zh-CN / zh-TW：台湾 App Store 仍使用英文全名；Google Play 不同中文 locale 的描述译法混杂，无法据此确认「掠夺之剑：暗影大陆」等完整地区标题。
+  参考：https://apps.apple.com/tw/app/ravensword-shadowlands/id566839331
+
+com.microids.redjohnsonchroniclesGP — Red Johnson's Chronicles
+  zh-CN / zh-TW：库中的默认中文「瑞德强森侦探档案」没有语言限定；本轮仍未确认 Microids 的正式中文标题依据。
+
+com.namcobandaigames.ridgeracerss — Ridge Racer Slipstream
+  zh-CN / zh-TW：未查到可核验的 Bandai Namco 原始地区标题，未将「山脊赛车」系列名与自行翻译的 Slipstream 副标题组合。
+
+com.madfingergames.shadowgun — Shadowgun
+  zh-CN / zh-TW：不能把 Shadowgun Legends / War Games 等续作的中文标题用于原作；原版库标签及所见原版产品记录均为英文，没有确认到原作地区标题。
+  参考：https://www.taptap.cn/developer/2782/apps
+
+com.sega.sonicdash — Sonic Dash
+  zh-CN / zh-TW：SEGA 的简体 Google Play 页面在标题和开发者介绍中仍称 Sonic Dash；台湾 App Store 也保留英文。未自行写成「索尼克冲刺／音速小子衝刺」。
+  参考：https://play.google.com/store/apps/details?hl=zh&id=com.sega.sonicdash
+
+com.ea.spymouse_row — SPY mouse
+  zh-CN / zh-TW：EA 原始发布稿使用 SPY mouse；「间谍鼠」目前仅确认到媒体等二手称呼，未直接当作官方中文名。
+  参考：https://news.ea.com/press-releases/press-releases-details/2011/When-the-Cats-Are-Away-SPY-mouse-Will-Play/default.aspx
+
+com.bossastudios.ss13touch — Surgeon Simulator
+  zh-CN / zh-TW：开发者 Steam 简体产品简介和台湾 App Store 均保留 Surgeon Simulator，没有据此采用社区的「外科模拟／外科医生模拟器」等中文称呼。
+  参考：https://store.steampowered.com/app/233720/Surgeon_Simulator/?l=schinese
+
+com.amazon.games.Tales — Tales
+  zh-CN / zh-TW：com.amazon.games.Tales 的短名和发行商信息不足以确认正式中文名，未把无关 Tales 系列作品或通用翻译「传说」填入。
+
+com.telltalegames.fables100 — The Wolf Among Us
+  zh-CN / zh-TW：Telltale 官方产品页仍使用英文；「与狼同行／我们身边的狼」等名称本轮未取得官方地区标题依据。
+  参考：https://www.telltale.com/the-wolf-among-us/
+
+com.amazon.games.tilmorningslight — Til Morning's Light
+  zh-CN / zh-TW：默认中文标签「直到晨曦来临」未经本轮发行商来源确认；不因库中默认标签是中文就视为正式地区标题。
+
+另有两个条目只缺繁体：
+com.khg.doorkickers — Door Kickers：简体官方介绍可确认「破门而入」，但 Steam 繁体产品描述和台湾 App Store 均为英文；未自行转写繁体名。
+  https://store.steampowered.com/app/248610/Door_Kickers/?l=tchinese
+com.ubisoft.rayman.fiestarun — Rayman Fiesta Run：已确认移动版简体名；本轮未确认移动版本的官方繁体名称。繁体 PC 商店产品页当前保留英文，未自行将「嘉年华」转换或套用 PC 简体「竞速」前缀。
+  https://store.ubisoft.com/sea/rayman-fiesta-run/62c7e336a2d84f27e54670a6.html?lang=zh_TW
+
+3. 构建验证
+
+$ python3 tools/build.py
+wrote site/compat/index.html (88428 bytes)
+$ python3 tools/build.py --check
+up to date
+$ git diff --check
+退出码 0，无输出。
+结构比对：全部 74 个条目的既有字段与本轮前快照一致，唯一差异是上述 11 个缺失名称。
+
+4. 浏览器验证
+
+http://localhost:8765/compat/ 预览服务返回 HTTP 200。
+通过语言下拉和分组按钮检查 zh-CN / zh-TW × none / company / category 共 6 组：每组均为 74 个条目，全部显示名称与当前翻译/英文回退一致，并通过 Intl.Collator 对列表或各组内相邻名称的顺序检查。
+跨语言搜索：
+en-US + 回声迷踪 → Lost Echo
+zh-CN + Lost Echo → 回声迷踪
+en-US + 破门而入 → Door Kickers
+zh-TW + Need for Speed: Shift → 極速快感：進化世代
+控制台 error / warn：[]。
