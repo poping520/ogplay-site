@@ -157,3 +157,54 @@ zh-CN + Lost Echo → 回声迷踪
 en-US + 破门而入 → Door Kickers
 zh-TW + Need for Speed: Shift → 極速快感：進化世代
 控制台 error / warn：[]。
+
+5. 用户指定名称（2026-12-07）
+
+com.bitmonster.lili → zh-CN → 英雄莉莉
+com.bitmonster.lili → zh-TW → 英雄莉莉
+依据：用户明确指定 Lili 使用「英雄莉莉」，本次作为用户选定译名录入，不标记为已核实的官方名称。本项更新取代第 2 节 Lili 暂不填写的历史决定。
+
+6. 用户采用常见译名（2026-12-07）
+
+用户在查看按记忆整理的常见译名表后要求写入代码，并明确 Lili 选「英雄莉莉」。以下作为站点选用译名录入，不标记为已核实的官方地区名称；本轮取舍替代第 2 节相应条目的暂缺决定。繁体在缺少独立地区名称时使用对应繁体写法，Call of Duty 采用繁体地区系列名「決勝時刻」。
+
+com.elevenbitstudios.AnomalyKorea → zh-CN → 异形：高丽战区
+com.elevenbitstudios.AnomalyKorea → zh-TW → 異形：高麗戰區
+com.elevenbitstudios.AnomalyWarzoneEarthHD → zh-CN → 异形：地球战区 HD
+com.elevenbitstudios.AnomalyWarzoneEarthHD → zh-TW → 異形：地球戰區 HD
+com.crescentmoongames.aralon → zh-CN → 阿瓦隆：剑与影
+com.crescentmoongames.aralon → zh-TW → 阿瓦隆：劍與影
+com.activision.callofduty.striketeam → zh-CN → 使命召唤：突击队
+com.activision.callofduty.striketeam → zh-TW → 決勝時刻：突擊隊
+com.vividgames.godfire → zh-CN → 上帝之火：普罗米修斯的崛起
+com.vividgames.godfire → zh-TW → 上帝之火：普羅米修斯的崛起
+com.gameloft.android.ANMP.GloftGTHY → zh-CN → GT赛车：现代特别版
+com.gameloft.android.ANMP.GloftGTHY → zh-TW → GT賽車：現代特別版
+com.g5e.lettersfull.full → zh-CN → 神秘来信
+com.g5e.lettersfull.full → zh-TW → 神秘來信
+com.bitmonster.lili → zh-CN → 英雄莉莉
+com.bitmonster.lili → zh-TW → 英雄莉莉
+com.amazon.games.lostwithin → zh-CN → 迷失自我
+com.amazon.games.lostwithin → zh-TW → 迷失自我
+com.crescentmoongames.ravensword2 → zh-CN → 掠夺之剑：暗影大陆
+com.crescentmoongames.ravensword2 → zh-TW → 掠奪之劍：暗影大陸
+com.microids.redjohnsonchroniclesGP → zh-CN → 瑞德强森侦探档案
+com.microids.redjohnsonchroniclesGP → zh-TW → 瑞德強森偵探檔案
+com.namcobandaigames.ridgeracerss → zh-CN → 山脊赛车：滑流
+com.namcobandaigames.ridgeracerss → zh-TW → 山脊賽車：滑流
+com.madfingergames.shadowgun → zh-CN → 暗影之枪
+com.madfingergames.shadowgun → zh-TW → 暗影之槍
+com.sega.sonicdash → zh-CN → 索尼克冲刺
+com.sega.sonicdash → zh-TW → 索尼克衝刺
+com.ea.spymouse_row → zh-CN → 间谍鼠
+com.ea.spymouse_row → zh-TW → 間諜鼠
+com.bossastudios.ss13touch → zh-CN → 外科医生模拟器
+com.bossastudios.ss13touch → zh-TW → 外科醫生模擬器
+com.telltalegames.fables100 → zh-CN → 与狼同行
+com.telltalegames.fables100 → zh-TW → 與狼同行
+com.amazon.games.tilmorningslight → zh-CN → 直到晨曦来临
+com.amazon.games.tilmorningslight → zh-TW → 直到晨曦來臨
+com.khg.doorkickers → zh-TW → 破門而入
+com.ubisoft.rayman.fiestarun → zh-TW → 雷曼：嘉年華
+
+记忆不确定的 GT Racing: Hyundai Edition 采用上表建议译法「GT赛车：现代特别版」，现代指 Hyundai。Monzo 没有确定中文标题、Tales 的完整游戏身份未确认，这两个条目继续回退英文，不加入猜测名称。

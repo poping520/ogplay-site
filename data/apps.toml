@@ -16,8 +16,8 @@
 #   notes.<lang> Note in one language, e.g. notes.en-US = "..."      optional
 #               en-US is required once any note is given; languages are
 #               LANGS in tools/build.py, missing ones fall back to en-US
-#   All name/notes values must be non-empty strings. Use official regional
-#   titles for names; omit localized names identical to name.en-US.
+#   All name/notes values must be non-empty strings. Prefer official regional
+#   titles or use site-owner-approved translations; omit names identical to en-US.
 
 updated = "2026-12-07"
 
@@ -122,6 +122,8 @@ notes.fr-FR = "Version pour tablette Samsung P1000"
 [[entry]]
 package = "com.bitmonster.lili"
 name.en-US = "Lili"
+name.zh-CN = "英雄莉莉"
+name.zh-TW = "英雄莉莉"
 kind = "game"
 company = "BitMonster"
 category = "adventure"
@@ -238,6 +240,8 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 [[entry]]
 package = "com.activision.callofduty.striketeam"
 name.en-US = "Call of Duty: Strike Team"
+name.zh-CN = "使命召唤：突击队"
+name.zh-TW = "決勝時刻：突擊隊"
 kind = "game"
 company = "Activision"
 category = "shooter"
@@ -247,6 +251,8 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 [[entry]]
 package = "com.amazon.games.lostwithin"
 name.en-US = "Lost Within"
+name.zh-CN = "迷失自我"
+name.zh-TW = "迷失自我"
 kind = "game"
 company = "Amazon Games"
 category = "adventure"
@@ -257,6 +263,8 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 [[entry]]
 package = "com.amazon.games.tilmorningslight"
 name.en-US = "Til Morning's Light"
+name.zh-CN = "直到晨曦来临"
+name.zh-TW = "直到晨曦來臨"
 kind = "game"
 company = "Amazon Games"
 category = "adventure"
@@ -267,6 +275,8 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 [[entry]]
 package = "com.bossastudios.ss13touch"
 name.en-US = "Surgeon Simulator"
+name.zh-CN = "外科医生模拟器"
+name.zh-TW = "外科醫生模擬器"
 kind = "game"
 company = "Bossa Studios"
 category = "simulation"
@@ -302,6 +312,8 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 [[entry]]
 package = "com.crescentmoongames.aralon"
 name.en-US = "Aralon: Sword and Shadow"
+name.zh-CN = "阿瓦隆：剑与影"
+name.zh-TW = "阿瓦隆：劍與影"
 kind = "game"
 company = "Crescent Moon Games"
 category = "rpg"
@@ -311,6 +323,8 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 [[entry]]
 package = "com.crescentmoongames.ravensword2"
 name.en-US = "Ravensword: Shadowlands"
+name.zh-CN = "掠夺之剑：暗影大陆"
+name.zh-TW = "掠奪之劍：暗影大陸"
 kind = "game"
 company = "Crescent Moon Games"
 category = "rpg"
@@ -396,6 +410,8 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 [[entry]]
 package = "com.ea.spymouse_row"
 name.en-US = "SPY mouse"
+name.zh-CN = "间谍鼠"
+name.zh-TW = "間諜鼠"
 kind = "game"
 company = "EA"
 category = "puzzle"
@@ -444,6 +460,8 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 [[entry]]
 package = "com.elevenbitstudios.AnomalyKorea"
 name.en-US = "Anomaly Korea"
+name.zh-CN = "异形：高丽战区"
+name.zh-TW = "異形：高麗戰區"
 kind = "game"
 company = "11 bit studios"
 category = "strategy"
@@ -453,6 +471,8 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 [[entry]]
 package = "com.elevenbitstudios.AnomalyWarzoneEarthHD"
 name.en-US = "Anomaly Warzone Earth HD"
+name.zh-CN = "异形：地球战区 HD"
+name.zh-TW = "異形：地球戰區 HD"
 kind = "game"
 company = "11 bit studios"
 category = "strategy"
@@ -485,6 +505,8 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 [[entry]]
 package = "com.g5e.lettersfull.full"
 name.en-US = "Letters from Nowhere"
+name.zh-CN = "神秘来信"
+name.zh-TW = "神秘來信"
 kind = "game"
 company = "G5 Entertainment"
 category = "adventure"
@@ -569,6 +591,8 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 [[entry]]
 package = "com.gameloft.android.ANMP.GloftGTHY"
 name.en-US = "GT Racing: Hyundai Edition"
+name.zh-CN = "GT赛车：现代特别版"
+name.zh-TW = "GT賽車：現代特別版"
 kind = "game"
 company = "Gameloft"
 category = "racing"
@@ -700,6 +724,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 [[entry]]
 package = "com.khg.doorkickers"
 name.en-US = "Door Kickers"
+name.zh-TW = "破門而入"
 name.zh-CN = "破门而入"
 kind = "game"
 company = "KillHouse Games"
@@ -730,6 +755,8 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 [[entry]]
 package = "com.madfingergames.shadowgun"
 name.en-US = "Shadowgun"
+name.zh-CN = "暗影之枪"
+name.zh-TW = "暗影之槍"
 kind = "game"
 company = "MADFINGER Games"
 category = "shooter"
@@ -739,6 +766,8 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 [[entry]]
 package = "com.microids.redjohnsonchroniclesGP"
 name.en-US = "Red Johnson's Chronicles"
+name.zh-CN = "瑞德强森侦探档案"
+name.zh-TW = "瑞德強森偵探檔案"
 kind = "game"
 company = "Microids"
 category = "adventure"
@@ -748,6 +777,8 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 [[entry]]
 package = "com.namcobandaigames.ridgeracerss"
 name.en-US = "Ridge Racer Slipstream"
+name.zh-CN = "山脊赛车：滑流"
+name.zh-TW = "山脊賽車：滑流"
 kind = "game"
 company = "Bandai Namco"
 category = "racing"
@@ -814,6 +845,8 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 [[entry]]
 package = "com.sega.sonicdash"
 name.en-US = "Sonic Dash"
+name.zh-CN = "索尼克冲刺"
+name.zh-TW = "索尼克衝刺"
 name.ja-JP = "ソニックダッシュ"
 kind = "game"
 company = "SEGA"
@@ -824,6 +857,8 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 [[entry]]
 package = "com.telltalegames.fables100"
 name.en-US = "The Wolf Among Us"
+name.zh-CN = "与狼同行"
+name.zh-TW = "與狼同行"
 kind = "game"
 company = "Telltale Games"
 category = "adventure"
@@ -856,6 +891,7 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 [[entry]]
 package = "com.ubisoft.rayman.fiestarun"
 name.en-US = "Rayman Fiesta Run"
+name.zh-TW = "雷曼：嘉年華"
 name.zh-CN = "雷曼：嘉年华"
 kind = "game"
 company = "Ubisoft"
@@ -866,6 +902,8 @@ tested = { ogplay = "0.5.0", platforms = ["macos"] }
 [[entry]]
 package = "com.vividgames.godfire"
 name.en-US = "Godfire: Rise of Prometheus"
+name.zh-CN = "上帝之火：普罗米修斯的崛起"
+name.zh-TW = "上帝之火：普羅米修斯的崛起"
 kind = "game"
 company = "Vivid Games"
 category = "action"

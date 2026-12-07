@@ -39,7 +39,9 @@ The page is offered in the nine languages OGPlay supports (`LANGS` in `tools/bui
 and follows the browser language the way OGPlay follows the system one. A new UI string
 needs a translation for every language. Entry names use `name.<lang> = "..."`:
 `name.en-US` is required; other languages from `LANGS` are optional and fall back to
-English. Use only official regional titles, and omit translations identical to English.
+English. Prefer official regional titles; site-owner-approved common translations may
+also be used when an official title cannot be confirmed. Omit translations identical
+to English.
 Entry notes use `notes.<lang> = "..."`: `notes.en-US` is required once any note is given;
 other languages from `LANGS` are optional and fall back to English. All name and note
 values must be non-empty strings.
