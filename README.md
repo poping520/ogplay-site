@@ -9,10 +9,11 @@ Website for [OGPlay](https://github.com/poping520/OGPlay), published with GitHub
 | Path | Purpose |
 | --- | --- |
 | `data/apps.toml` | Compatibility data — the only file edited by hand for new entries |
-| `templates/compat.html` | Page template (inline CSS and JS, no external resources) |
+| `templates/compat.html` | Page template in the OGPlay launcher style (inline CSS and JS, no third-party resources) |
 | `tools/build.py` | Validates the data, holds the page translations and generates `site/compat/index.html` |
 | `site/` | Published as-is; generated pages are committed |
 | `site/compat/icons/<package>.webp` | 96×96 app icons |
+| `site/compat/assets/` | OGPlay logo and the SN Pro font (OFL-1.1, see `sn-pro-OFL.txt`), copied from the launcher |
 
 ## Adding an entry
 

@@ -19,7 +19,7 @@
 #   All name/notes values must be non-empty strings. Prefer official regional
 #   titles or use site-owner-approved translations; omit names identical to en-US.
 
-updated = "2026-12-07"
+updated = "2026-12-17"
 
 [[entry]]
 package = "org.ogplay.sweetshop"
@@ -937,3 +937,508 @@ company = "Ubisoft"
 category = "action"
 version = "2.1"
 tested = { ogplay = "0.5.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.com2us.nipb2013.normal.freefull.google.global.android.common"
+name.en-US = "9 Innings 2016"
+name.zh-CN = "9局职业棒球2016"
+name.zh-TW = "9局職業棒球2016"
+name.ja-JP = "9イニング2016"
+name.ko-KR = "9이닝2016"
+kind = "game"
+company = "Com2uS"
+category = "sports"
+version = "6.0.7"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.noodlecake.altosadventure"
+name.en-US = "Alto's Adventure"
+kind = "game"
+company = "Noodlecake Studios"
+category = "casual"
+version = "1.3.5"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.rovio.angrybirdsstella"
+name.en-US = "Angry Birds Stella"
+name.zh-CN = "愤怒的小鸟：斯黛拉"
+kind = "game"
+company = "Rovio"
+category = "puzzle"
+version = "1.1.5"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.the10tons.azkend"
+name.en-US = "Azkend"
+kind = "game"
+company = "10tons"
+category = "puzzle"
+version = "1.2.6"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.vectorunit.purple.googleplay"
+name.en-US = "Beach Buggy Racing"
+kind = "game"
+company = "Vector Unit"
+category = "racing"
+version = "1.2.25"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.topfreegames.bikeracefreeworld"
+name.en-US = "Bike Race"
+kind = "game"
+company = "Top Free Games"
+category = "racing"
+version = "6.6"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "net.fishlabs.burningtires"
+name.en-US = "Burning Tires"
+kind = "game"
+company = "FISHLABS"
+category = "racing"
+version = "2.0"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.king.candycrushsaga"
+name.en-US = "Candy Crush Saga"
+name.zh-CN = "糖果传奇"
+name.zh-TW = "糖果傳奇"
+name.ja-JP = "キャンディークラッシュ"
+name.ko-KR = "캔디크러쉬사가"
+kind = "game"
+company = "King"
+category = "puzzle"
+version = "1.0.5"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "jp.vmotto.novel.clannad_hz01"
+name.en-US = "CLANNAD Hikari Mimamoru Sakamichi de, Vol. 1"
+name.ja-JP = "CLANNAD 光見守る坂道で 上巻"
+kind = "game"
+company = "VisualArt's"
+category = "adventure"
+version = "1.4"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "jp.vmotto.novel.clannad_hz02"
+name.en-US = "CLANNAD Hikari Mimamoru Sakamichi de, Vol. 2"
+name.ja-JP = "CLANNAD 光見守る坂道で 下巻"
+kind = "game"
+company = "VisualArt's"
+category = "adventure"
+version = "1.2"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.halfbrick.colossatron"
+name.en-US = "Colossatron"
+name.zh-CN = "庞然巨物"
+name.zh-TW = "龍型機甲"
+name.ja-JP = "コロッサトロン"
+name.ko-KR = "콜로사트론"
+name.ru-RU = "Колоссатрон"
+kind = "game"
+company = "Halfbrick Studios"
+category = "action"
+version = "1.0.9"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.sega.comixzone"
+name.en-US = "Comix Zone Classic"
+kind = "game"
+company = "SEGA"
+category = "action"
+version = "4.1.2"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.silvertree.cordy2"
+name.en-US = "Cordy 2"
+kind = "game"
+company = "SilverTree Media"
+category = "action"
+version = "15919"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.zeptolab.ctr2.f2p.google"
+name.en-US = "Cut the Rope 2"
+name.zh-CN = "割绳子2"
+kind = "game"
+company = "ZeptoLab"
+category = "puzzle"
+version = "1.4"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.zeptolab.ctr.hd.google.paid"
+name.en-US = "Cut the Rope HD"
+name.zh-CN = "割绳子 HD"
+kind = "game"
+company = "ZeptoLab"
+category = "puzzle"
+version = "2.5.3"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.lima.doodlejump"
+name.en-US = "Doodle Jump"
+name.zh-CN = "涂鸦跳跃"
+kind = "game"
+company = "Lima Sky"
+category = "casual"
+version = "3.9.0"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.realarcade.DJC"
+name.en-US = "Doodle Jump"
+name.zh-CN = "涂鸦跳跃"
+kind = "game"
+company = "RealArcade"
+category = "casual"
+version = "1.10.4"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.dotgears.flappybird"
+name.en-US = "Flappy Bird"
+kind = "game"
+company = "dotGears"
+category = "casual"
+version = "1.3"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.dotgears.flapfire"
+name.en-US = "Flappy Birds Family"
+kind = "game"
+company = "dotGears"
+category = "casual"
+version = "1.0.4"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.halfbrick.fruitninjafree"
+name.en-US = "Fruit Ninja"
+name.zh-CN = "水果忍者"
+name.zh-TW = "水果忍者"
+kind = "game"
+company = "Halfbrick Studios"
+category = "casual"
+version = "1.8.8"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.sega.goldenaxe"
+name.en-US = "Golden Axe"
+kind = "game"
+company = "SEGA"
+category = "action"
+version = "1.3.3"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.mediocre.grannysmith"
+name.en-US = "Granny Smith"
+kind = "game"
+company = "Mediocre"
+category = "action"
+version = "1.3.7"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.fingersoft.hillclimb"
+name.en-US = "Hill Climb Racing"
+name.zh-CN = "登山赛车"
+kind = "game"
+company = "Fingersoft"
+category = "racing"
+version = "1.0.5"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.zynga.looney"
+name.en-US = "Looney Tunes Dash!"
+name.zh-CN = "乐一通酷跑!"
+name.zh-TW = "樂一通大暴走！"
+name.ja-JP = "ルーニー・テューンズダッシュ！"
+name.ko-KR = "달려라루니툰!"
+name.ru-RU = "Забег Луни Тюнз!"
+name.es-ES = "Looney Tunes ¡A Correr!"
+name.fr-FR = "Looney tunes, la course !"
+kind = "game"
+company = "Zynga"
+category = "casual"
+version = "1.93.03"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.getsetgames.megarun"
+name.en-US = "Mega Run"
+kind = "game"
+company = "Get Set Games"
+category = "action"
+version = "1.5.2"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.halfbrick.monsterdash"
+name.en-US = "Monster Dash"
+kind = "game"
+company = "Halfbrick Studios"
+category = "action"
+version = "2.7.3"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.FDGEntertainment.Oceanhorn.gp"
+name.en-US = "Oceanhorn"
+name.ja-JP = "オーシャンホーン"
+kind = "game"
+company = "FDG Entertainment"
+category = "adventure"
+version = "1.0"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "eu.bandainamcoent.pacman256"
+name.en-US = "PAC-MAN 256"
+kind = "game"
+company = "Bandai Namco"
+category = "casual"
+version = "1.2.0"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.cmplay.tiles2"
+name.en-US = "Piano Tiles 2"
+name.zh-CN = "钢琴块2"
+name.zh-TW = "鋼琴塊2"
+name.ja-JP = "ピアノ タイル 2"
+name.ko-KR = "피아노 타일 2"
+name.ru-RU = "Плитки фортепиано 2"
+kind = "game"
+company = "Cheetah Mobile"
+category = "casual"
+version = "3.1.0.962"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.mediocre.pinout"
+name.en-US = "PinOut"
+kind = "game"
+company = "Mediocre"
+category = "casual"
+version = "1.0.2"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.luminencelabs.ProjectY.gf"
+name.en-US = "ProjectY"
+kind = "game"
+company = "LuminenceLabs"
+category = "strategy"
+version = "1.0.71.gf"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.zeptolab.monsters.free.google"
+name.en-US = "Pudding Monsters"
+kind = "game"
+company = "ZeptoLab"
+category = "puzzle"
+version = "1.4.0"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.atypicalgames.radiationisland"
+name.en-US = "Radiation Island"
+kind = "game"
+company = "Atypical Games"
+category = "adventure"
+version = "1.2.4"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.miniclip.railrush"
+name.en-US = "Rail Rush"
+kind = "game"
+company = "Miniclip"
+category = "casual"
+version = "1.9.12"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.clearbluecommunications.riddlewatch"
+name.en-US = "Riddle Watch"
+name.ja-JP = "リドルウォッチ"
+kind = "game"
+company = "Clear Blue Communications"
+category = "puzzle"
+version = "1.02"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.breachentertainment.shardlands"
+name.en-US = "Shardlands"
+kind = "game"
+company = "Breach Entertainment"
+category = "puzzle"
+version = "1.1.9"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.mediocre.smashhit"
+name.en-US = "Smash Hit"
+kind = "game"
+company = "Mediocre"
+category = "casual"
+version = "1.4.0"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.sandlotgames.snailmail"
+name.en-US = "Snail Mail"
+kind = "game"
+company = "Sandlot Games"
+category = "racing"
+version = "1.00"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.sega.sonicboomandroid"
+name.en-US = "Sonic Dash 2: Sonic Boom"
+kind = "game"
+company = "SEGA"
+category = "action"
+version = "1.3.2"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.sega.sonic1px"
+name.en-US = "Sonic the Hedgehog"
+kind = "game"
+company = "SEGA"
+category = "action"
+version = "3.2.0"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.sega.sonic2.runner"
+name.en-US = "Sonic the Hedgehog 2"
+kind = "game"
+company = "SEGA"
+category = "action"
+version = "1.2.0"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.mediocre.sprinkle2"
+name.en-US = "Sprinkle Islands"
+name.ja-JP = "スプリンクル・アイランド"
+name.ko-KR = "스프링클 아일랜드"
+kind = "game"
+company = "Mediocre"
+category = "puzzle"
+version = "1.1.6"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.djinnworks.ss18"
+name.en-US = "Stickman Soccer 2018"
+kind = "game"
+company = "Djinnworks"
+category = "sports"
+version = "2.3.3"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.kiloo.subwaysurf"
+name.en-US = "Subway Surfers"
+name.zh-CN = "地铁跑酷"
+kind = "game"
+company = "Kiloo"
+category = "casual"
+version = "1.8.0"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.dotgears.swing"
+name.en-US = "Swing Copters"
+kind = "game"
+company = "dotGears"
+category = "casual"
+version = "1.2.1"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.flashbulb.enterthemind"
+name.en-US = "Tentacles: Enter the Mind"
+kind = "game"
+company = "Flashbulb Games"
+category = "action"
+version = "1.1.1397"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.noodlecake.blockheads"
+name.en-US = "The Blockheads"
+kind = "game"
+company = "Noodlecake Studios"
+category = "simulation"
+version = "1.7.6"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.gameloft.android.GAND.GloftWBSS"
+name.en-US = "Wild Blood"
+name.zh-CN = "狂野之血"
+name.zh-TW = "狂野之血"
+name.ja-JP = "ワイルド ブラッド"
+kind = "game"
+company = "Gameloft"
+category = "action"
+version = "1.0.4"
+store = "samsung"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.robotinvader.knightmare2"
+name.en-US = "Wind-up Knight 2"
+kind = "game"
+company = "Robot Invader"
+category = "action"
+version = "1.8"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.twodboy.worldofgoofull"
+name.en-US = "World of Goo"
+name.zh-CN = "粘粘世界"
+kind = "game"
+company = "2D BOY"
+category = "puzzle"
+version = "1.2"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }
+
+[[entry]]
+package = "com.pixelbite.mutant"
+name.en-US = "Xenowerk"
+name.ja-JP = "ゼノウェルク"
+kind = "game"
+company = "Pixelbite"
+category = "shooter"
+version = "1.6.1"
+tested = { ogplay = "0.6.0", platforms = ["macos"] }

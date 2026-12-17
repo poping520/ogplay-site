@@ -5,72 +5,135 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{t:title}}</title>
 <meta name="description" content="{{t:lead}}">
-<link rel="icon" href="data:,">
+<meta name="theme-color" content="#090c16">
+<link rel="icon" type="image/png" href="assets/logo.png">
 <style>
-:root{--bg:#fff;--fg:#1d1f23;--muted:#666c75;--line:#e4e6e9;--soft:#f3f4f6;--accent:#2563a8;--on:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#15171a;--fg:#e8eaed;--muted:#9aa0a8;--line:#2b2f35;--soft:#202328;--accent:#7cb4ef;--on:#0d1117}}
+/* Look of the OGPlay launcher ("磨砂黑"): tokens and controls follow webui/packages/ui-kit/theme.css in the OGPlay repo. */
+@font-face{font-family:"SN Pro";font-weight:400 900;font-display:swap;src:url(assets/sn-pro-wght.ttf) format("truetype")}
+:root{--bg:#090c16;--ink:#f2f4fa;--soft:#c4cadb;--muted:#98a0b6;--glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.1);--line:rgba(255,255,255,.09);
+--yellow:#ffc21a;--yellow-hi:#ffd04d;--cream:#f6e9d2;--cream-ink:#3a2f22;--field:rgba(0,0,0,.28);--ready:#3ddc84;
+--cjk:"PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC";
+--font:"SN Pro",var(--cjk),system-ui,sans-serif;--code:ui-monospace,"SF Mono","Cascadia Code",Consolas,monospace;
+--grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+:root:lang(zh-TW){--cjk:"PingFang TC","Microsoft JhengHei UI","Microsoft JhengHei","Noto Sans CJK TC","Noto Sans TC"}
+:root:lang(ja){--cjk:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo UI","Noto Sans CJK JP","Noto Sans JP"}
+:root:lang(ko){--cjk:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR"}
 *{box-sizing:border-box}
-html{color-scheme:light dark}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-:lang(zh-TW) body{font-family:system-ui,-apple-system,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif}
-:lang(ja) body{font-family:system-ui,-apple-system,"Segoe UI","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif}
-:lang(ko) body{font-family:system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
-.wrap{max-width:1120px;margin:0 auto;padding:24px 16px 40px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-h1{font-size:24px;line-height:1.25;margin:0}
-.lead{color:var(--muted);margin:8px 0 20px;max-width:760px}
-a{color:var(--accent)}
-button,select{font:inherit;font-size:14px;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:3px 10px;cursor:pointer}
-select{padding:3px 6px;max-width:50%}
-button:focus-visible,select:focus-visible,#q:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:12px}
-.seg{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px}
-.lbl{color:var(--muted);font-size:13px;margin-right:2px}
-.seg button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
-.seg b{font-weight:500;opacity:.75;margin-left:5px}
-#q{flex:1 1 220px;min-width:0;font:inherit;font-size:14px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
-table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
-thead th{font-size:13px;font-weight:500;color:var(--muted);white-space:nowrap}
-.ic{width:68px}
-.ic img,.ph{display:block;width:48px;height:48px;border-radius:10px}
-.ph{background:var(--soft);color:var(--muted);font-size:20px;font-weight:600;line-height:48px;text-align:center}
-.nm strong{display:block;font-weight:600}
-.nm code{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--muted);overflow-wrap:anywhere}
-.ca,.ve,.te{white-space:nowrap}
-.te,.no{font-size:13px}
-.te{color:var(--muted)}
-.tag{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:1px 6px 1px 0;font-size:12px;white-space:nowrap}
-tr.grp th{background:var(--soft);font-size:14px;font-weight:600;padding:6px 10px}
-tr.grp span{color:var(--muted);font-weight:400;margin-left:6px}
-#empty td{text-align:center;color:var(--muted);padding:32px 10px}
-footer{margin-top:24px;color:var(--muted);font-size:13px}
-footer p{margin:4px 0}
+html{color-scheme:dark;background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--ink);font:14px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
 [hidden]{display:none!important}
-@media (max-width:700px){
-.wrap{padding-top:16px}
-h1{font-size:21px}
-thead{display:none}
-table,tbody,tr.grp,tr.grp th,#empty,#empty td{display:block}
-tr[data-kind]{display:grid;grid-template-columns:48px auto auto 1fr;grid-template-areas:"ic nm nm nm" "ic co ca ve" "ic te te te" "ic no no no";gap:1px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
-tr[data-kind] td{padding:0;border:0;min-width:0}
-.ic{grid-area:ic;width:auto}.nm{grid-area:nm}.co{grid-area:co}.ca{grid-area:ca}.ve{grid-area:ve}.te{grid-area:te}.no{grid-area:no}
-.co,.ca,.ve{font-size:13px;color:var(--muted)}
-.ve::before{content:"v"}
-.no:empty{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* backdrop: brand glow, vignette, grain */
+.backdrop,.backdrop::before,.backdrop::after{position:fixed;inset:0;z-index:-1;pointer-events:none;content:""}
+.backdrop{background:radial-gradient(circle at 78% 12%,rgba(47,134,235,.36),transparent 48%),radial-gradient(circle at 14% 46%,rgba(255,194,26,.17),transparent 46%)}
+.backdrop::before{background:linear-gradient(180deg,rgba(9,12,22,.1),rgba(9,12,22,.1) 30%,rgba(9,12,22,.8) 75%,var(--bg))}
+.backdrop::after{opacity:.08;mix-blend-mode:overlay;background-image:var(--grain)}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:rgba(9,12,22,.62);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.06)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:72px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1;text-decoration:none}
+.brand img{display:block;width:38px;height:38px}
+.brand b{font:inherit}
+.brand b span{color:var(--yellow)}
+.pill{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 18px 0 7px;border:0;border-radius:999px;background:var(--glass);font-size:14px;font-weight:800;line-height:1;white-space:nowrap;text-decoration:none;transition:transform .12s,background .12s}
+.pill:hover{background:var(--glass2);transform:translateY(-2px)}
+.pill.main{background:var(--yellow);color:#2a2000;box-shadow:0 10px 30px -8px rgba(255,194,26,.55)}
+.pill.main:hover{background:var(--yellow-hi)}
+.key{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--cream);color:var(--cream-ink);box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.pill.main .key{background:#2a2000;color:var(--yellow);box-shadow:none}
+svg{display:block;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+svg.solid{width:19px;height:19px;fill:currentColor;stroke:none}
+.lang{position:relative;padding:0 14px;gap:8px;color:var(--soft)}
+.lang select{appearance:none;-webkit-appearance:none;border:0;background:none;outline:0;font-weight:800;cursor:pointer;line-height:1.4}
+.lang:focus-within{outline:2px solid var(--yellow);outline-offset:3px}
+.lang option{background:#141a2a;color:var(--ink)}
+
+/* heading and filters */
+.head{padding:48px 0 26px}
+h1{margin:0;font-size:44px;font-weight:800;line-height:1.1;letter-spacing:-.015em}
+.lead{max-width:820px;margin:14px 0 0;color:var(--soft);font-size:15px;line-height:1.65}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:22px}
+.seg{display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:var(--field);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.seg button{height:34px;padding:0 15px;border:0;border-radius:999px;background:none;color:var(--muted);font-size:13px;font-weight:800;line-height:1;white-space:nowrap;cursor:pointer}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg b{margin-left:6px;font-weight:700;opacity:.65}
+.lbl{padding:0 6px 0 12px;color:var(--muted);font-size:13px;font-weight:700;white-space:nowrap}
+.find{position:relative;flex:1 1 260px;min-width:0}
+.find svg{position:absolute;left:16px;top:13px;color:var(--muted);pointer-events:none}
+#q{width:100%;height:42px;padding:0 18px 0 42px;border:1px solid rgba(255,255,255,.08);border-radius:999px;background:var(--field);font-weight:700}
+#q::placeholder{color:var(--muted);opacity:1}
+#q:focus-visible{border-color:var(--yellow);outline-offset:1px}
+
+/* game cards */
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;margin:0;padding:0;list-style:none}
+.card{display:grid;grid-template-columns:60px minmax(0,1fr);grid-template-rows:1fr auto;gap:12px 14px;padding:16px;border:1.5px solid transparent;border-radius:20px;background:var(--glass);transition:border-color .15s,background .15s}
+.card:hover{border-color:var(--yellow);background:var(--glass2)}
+.ic{display:grid;place-items:center;width:60px;height:60px;overflow:hidden;border-radius:22%;background:var(--glass2);box-shadow:0 8px 18px -8px rgba(0,0,0,.7);font-size:24px;font-weight:800;color:var(--muted)}
+.ic img{display:block;width:100%;height:100%}
+.nm{display:block;font-size:16px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+.by{margin-top:2px;color:var(--soft);font-size:13px;font-weight:600}
+.by i{margin:0 6px;color:var(--muted);font-style:normal}
+.card code{display:block;margin-top:4px;color:var(--muted);font:11px/1.45 var(--code);overflow-wrap:anywhere}
+.ft{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding-top:11px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:700}
+.ve{color:var(--ink)}
+.te{display:inline-flex;align-items:center;gap:7px;margin-left:auto}
+.te::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ready);box-shadow:0 0 8px var(--ready)}
+.no{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{padding:2px 9px;font-size:12px;font-weight:700;border-radius:999px;background:rgba(255,194,26,.13);color:var(--yellow)}
+.grp{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;margin:18px 0 2px;font-size:19px;font-weight:800}
+.grp:first-child{margin-top:0}
+.grp span{color:var(--muted);font-size:13px;font-weight:700}
+#empty{grid-column:1/-1;padding:56px 16px;border:2.5px dashed rgba(255,255,255,.2);border-radius:20px;text-align:center;color:var(--muted);font-weight:700}
+
+footer{margin-top:40px;padding:22px 0 44px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+footer p{margin:4px 0}
+footer a:hover{color:var(--yellow)}
+
+@media (max-width:760px){
+.wrap{padding:0 16px}
+.top .wrap{height:62px;gap:8px}
+.brand{font-size:18px;gap:8px}
+.brand img{width:32px;height:32px}
+.pill{height:40px}
+.pill.gh{padding:0 5px}
+.pill.gh span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pill.main{padding:0 14px 0 5px}
+.lang{width:40px;padding:0;justify-content:center}
+.lang select{position:absolute;inset:0;width:100%;opacity:0}
+.head{padding:30px 0 20px}
+h1{font-size:32px}
+.lead{font-size:14px}
+.bar{gap:10px}
+.seg{max-width:100%;overflow-x:auto;scrollbar-width:none}
+.seg button{padding:0 12px}
+.find{flex-basis:100%}
 }
+@media (max-width:380px){.brand b{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
+<div class="backdrop"></div>
+<header class="top">
 <div class="wrap">
-<header>
-<div class="top">
-<h1 data-t="title">{{t:title}}</h1>
-<select id="lang" aria-label="{{t:language}}" hidden>{{languages}}</select>
+<a class="brand" href="./"><img src="assets/logo.png" width="38" height="38" alt=""><b><span>OG</span>Play</b></a>
+<label class="pill lang" id="langBox" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9S9 6 12 3z"/></svg><select id="lang" aria-label="{{t:language}}">{{languages}}</select></label>
+<a class="pill gh" href="https://github.com/poping520/OGPlay"><span class="key"><svg class="solid" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></span><span>GitHub</span></a>
+<a class="pill main" href="https://github.com/poping520/OGPlay/releases/latest"><span class="key"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></span><span data-t="download">{{t:download}}</span></a>
 </div>
-<p class="lead" data-t="lead">{{t:lead}}</p>
 </header>
-<main>
+<main class="wrap">
+<div class="head">
+<h1 data-t="heading">{{t:heading}}</h1>
+<p class="lead" data-t="lead">{{t:lead}}</p>
+</div>
 <div class="bar" id="bar" hidden>
 <div class="seg" id="kind">
 <button type="button" data-v="all"><span data-t="all">{{t:all}}</span><b>{{count.all}}</b></button>
@@ -83,28 +146,24 @@ tr[data-kind] td{padding:0;border:0;min-width:0}
 <button type="button" data-v="company" data-t="company">{{t:company}}</button>
 <button type="button" data-v="category" data-t="category">{{t:category}}</button>
 </div>
-<input id="q" type="search" autocomplete="off" placeholder="{{t:search}}" aria-label="{{t:search}}">
+<div class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" autocomplete="off" placeholder="{{t:search}}" aria-label="{{t:search}}"></div>
 </div>
-<table id="list">
-<thead><tr><th><span hidden>Icon</span></th><th data-t="colName">{{t:colName}}</th><th data-t="company">{{t:company}}</th><th data-t="category">{{t:category}}</th><th data-t="colVersion">{{t:colVersion}}</th><th data-t="colTested">{{t:colTested}}</th><th data-t="colNotes">{{t:colNotes}}</th></tr></thead>
-<tbody>
+<ul id="list">
 {{rows}}
-<tr id="empty" hidden><td colspan="7" data-t="empty">{{t:empty}}</td></tr>
-</tbody>
-</table>
-</main>
+<li id="empty" data-t="empty" hidden>{{t:empty}}</li>
+</ul>
 <footer>
 <p data-t="trademark">{{t:trademark}}</p>
-<p><a href="https://github.com/poping520/OGPlay">OGPlay</a> · <a href="https://github.com/poping520/ogplay-site/issues" data-t="report">{{t:report}}</a> · <span data-t="updated">{{t:updated}}</span> {{updated}}</p>
+<p><a href="https://github.com/poping520/ogplay-site/issues" data-t="report">{{t:report}}</a> · <span data-t="updated">{{t:updated}}</span> {{updated}}</p>
 </footer>
-</div>
+</main>
 <script type="application/json" id="i18n">{{i18n}}</script>
 <script>
 (() => {
   const T = JSON.parse(document.getElementById("i18n").textContent);
   const $ = (s) => document.querySelector(s);
-  const body = $("#list tbody"), empty = $("#empty"), q = $("#q");
-  const rows = [...body.querySelectorAll("tr[data-kind]")];
+  const body = $("#list"), empty = $("#empty"), q = $("#q");
+  const rows = [...body.querySelectorAll("li[data-kind]")];
   const params = new URLSearchParams(location.search);
   const langSel = $("#lang");
   const langs = [...langSel.options].map((o) => o.value);
@@ -140,8 +199,8 @@ tr[data-kind] td{padding:0;border:0;min-width:0}
 
   function render() {
     const collator = new Intl.Collator(st.lang);
-    rows.sort((a, b) => collator.compare(t(a.querySelector(".nm strong").dataset.t),
-      t(b.querySelector(".nm strong").dataset.t)));
+    rows.sort((a, b) => collator.compare(t(a.querySelector(".nm").dataset.t),
+      t(b.querySelector(".nm").dataset.t)));
     const needle = q.value.trim().toLowerCase();
     const shown = rows.filter((r) => (st.kind === "all" || r.dataset.kind === st.kind) &&
       (!needle || r.dataset.s.includes(needle)));
@@ -162,14 +221,11 @@ tr[data-kind] td{padding:0;border:0;min-width:0}
       const order = [...groups].sort((a, b) => b[1].length - a[1].length ||
         label(a[0]).localeCompare(label(b[0]), st.lang));
       for (const [g, members] of order) {
-        const tr = document.createElement("tr"), th = document.createElement("th"),
-          n = document.createElement("span");
-        tr.className = "grp";
-        th.colSpan = 7;
+        const head = document.createElement("li"), n = document.createElement("span");
+        head.className = "grp";
         n.textContent = members.length;
-        th.append(label(g), n);
-        tr.append(th);
-        out.append(tr, ...members);
+        head.append(label(g), n);
+        out.append(head, ...members);
       }
       out.append(...rows.filter((r) => !visible.has(r)));
     }
@@ -205,7 +261,7 @@ tr[data-kind] td{padding:0;border:0;min-width:0}
   });
 
   $("#bar").hidden = false;
-  langSel.hidden = false;
+  $("#langBox").hidden = false;
   translate();
   render();
 })();

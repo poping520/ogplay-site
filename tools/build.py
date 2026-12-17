@@ -24,7 +24,7 @@ DATA = ROOT / "data" / "apps.toml"
 TEMPLATE = ROOT / "templates" / "compat.html"
 OUTPUT = ROOT / "site" / "compat" / "index.html"
 ICONS = ROOT / "site" / "compat" / "icons"
-ICON_SIZE = 96  # stored size; the page shows icons at 48 CSS px
+ICON_SIZE = 96  # stored size; the page shows icons at 60 CSS px
 
 KINDS = ("game", "app")
 
@@ -86,6 +86,10 @@ UI = {
     "title": ("OGPlay 兼容列表", "OGPlay 相容性清單", "OGPlay Compatibility", "OGPlay 互換性リスト",
               "OGPlay 호환성 목록", "Совместимость OGPlay", "Compatibilidad de OGPlay",
               "Compatibilidade do OGPlay", "Compatibilité OGPlay"),
+    "heading": ("兼容列表", "相容性清單", "Compatibility", "互換性リスト", "호환성 목록",
+                "Совместимость", "Compatibilidad", "Compatibilidade", "Compatibilité"),
+    "download": ("下载", "下載", "Download", "ダウンロード", "다운로드", "Скачать", "Descargar",
+                 "Baixar", "Télécharger"),
     "lead": (
         "本列表仅收录开发者在 OGPlay 上实际测试过的游戏和应用，未列出的作品也可能正常运行。"
         "已收录的作品均能进入游戏或主界面，画面和声音正常。后续关卡未逐一检查，不代表能完整通关；"
@@ -145,13 +149,10 @@ UI = {
                "Поиск по названию, пакету или компании", "Buscar por nombre, paquete o empresa",
                "Buscar por nome, pacote ou empresa",
                "Rechercher un nom, un paquet ou une société"),
-    "colName": ("名称", "名稱", "Name", "名前", "이름", "Название", "Nombre", "Nome", "Nom"),
     "colVersion": ("版本", "版本", "Version", "バージョン", "버전", "Версия", "Versión", "Versão",
                    "Version"),
     "colTested": ("测试环境", "測試環境", "Tested on", "テスト環境", "테스트 환경", "Проверено на",
                   "Probado en", "Testado em", "Testé sur"),
-    "colNotes": ("备注", "備註", "Notes", "備考", "비고", "Примечания", "Notas", "Observações",
-                 "Remarques"),
     "res": ("分辨率", "解析度", "Resolution", "解像度", "해상도", "Разрешение", "Resolución",
             "Resolução", "Résolution"),
     "empty": ("没有符合条件的条目", "沒有符合條件的項目", "No matching entries",
@@ -263,10 +264,10 @@ def render_row(e: dict) -> str:
     name = e["name"][DEFAULT_LANG]
     icon = ICONS / f"{package}.webp"
     if icon.is_file():
-        icon_html = (f'<img src="icons/{esc(package)}.webp" width="48" height="48" alt="" '
+        icon_html = (f'<img src="icons/{esc(package)}.webp" width="60" height="60" alt="" '
                      'loading="lazy" decoding="async">')
     else:
-        icon_html = f'<span class="ph">{esc(name[:1].upper())}</span>'
+        icon_html = esc(name[:1].upper())
     search = " ".join((*e["name"].values(), package, e["company"])).casefold()
     notes = []
     if "store" in e:
@@ -276,19 +277,22 @@ def render_row(e: dict) -> str:
         notes.append(f'<span class="tag"><span data-t="res">{UI["res"][EN]}</span> '
                      f'{width}×{height}</span>')
     if "notes" in e:
-        notes.append(f'<span data-t="n.{esc(package)}">{esc(e["notes"][DEFAULT_LANG])}</span>')
+        notes.append(f'<span class="tag" data-t="n.{esc(package)}">'
+                     f'{esc(e["notes"][DEFAULT_LANG])}</span>')
+    notes_html = f'<div class="no">{"".join(notes)}</div>' if notes else ""
     platforms = ", ".join(PLATFORMS[p] for p in e["tested"]["platforms"])
     return (
-        f'<tr data-kind="{e["kind"]}" data-company="{esc(e["company"])}" '
+        f'<li class="card" data-kind="{e["kind"]}" data-company="{esc(e["company"])}" '
         f'data-cat="{e["category"]}" data-s="{esc(search)}">'
-        f'<td class="ic">{icon_html}</td>'
-        f'<td class="nm"><strong data-t="m.{esc(package)}">{esc(name)}</strong>'
-        f'<code>{esc(package).replace(".", ".<wbr>")}</code></td>'
-        f'<td class="co">{esc(e["company"])}</td>'
-        f'<td class="ca" data-t="c.{e["category"]}">{CATEGORIES[e["category"]][1][EN]}</td>'
-        f'<td class="ve">{esc(e["version"])}</td>'
-        f'<td class="te">OGPlay {esc(e["tested"]["ogplay"])} · {platforms}</td>'
-        f'<td class="no">{"".join(notes)}</td></tr>'
+        f'<div class="ic">{icon_html}</div>'
+        f'<div><strong class="nm" data-t="m.{esc(package)}">{esc(name)}</strong>'
+        f'<div class="by">{esc(e["company"])}<i>·</i>'
+        f'<span data-t="c.{e["category"]}">{CATEGORIES[e["category"]][1][EN]}</span></div>'
+        f'<code>{esc(package).replace(".", ".<wbr>")}</code>{notes_html}</div>'
+        f'<div class="ft"><span class="ve"><span class="sr" data-t="colVersion">'
+        f'{UI["colVersion"][EN]}</span> {esc(e["version"])}</span>'
+        f'<span class="te"><span class="sr" data-t="colTested">{UI["colTested"][EN]}</span>'
+        f'OGPlay {esc(e["tested"]["ogplay"])} · {platforms}</span></div></li>'
     )
 
 
